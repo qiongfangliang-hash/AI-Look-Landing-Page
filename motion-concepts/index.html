@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Look · Motion Concepts B / C</title>
+  <script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embedded');</script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="concepts.css">
+  <link rel="stylesheet" href="themes.css">
+</head>
+<body>
+  <header class="review-header">
+    <div class="review-brand"><span class="brand-spark">✦</span><span>AI LOOK</span><span class="review-tag">MOTION CONCEPTS B / C</span></div>
+    <div class="concept-tabs" role="tablist" aria-label="动效方案">
+      <button class="concept-tab is-active" role="tab" data-concept="b" type="button">B<span>逐件上身</span></button>
+      <button class="concept-tab" role="tab" data-concept="c" type="button">C<span>风格等式</span></button>
+    </div>
+    <div class="review-controls">
+      <div class="seg" role="group" aria-label="模特">
+        <button type="button" data-model="auto" class="is-active">男女轮播</button>
+        <button type="button" data-model="female">女</button>
+        <button type="button" data-model="male">男</button>
+      </div>
+      <button type="button" class="replay-btn" id="replayBtn">↻ 重播</button>
+    </div>
+  </header>
+
+  <main class="prototype-stage">
+    <aside class="side-note side-note-left info" aria-live="polite">
+      <span class="side-line"></span>
+      <small id="infoKicker"></small>
+      <b id="infoTitle"></b>
+      <p id="infoDesc"></p>
+      <ol id="infoSteps" class="info-steps"></ol>
+    </aside>
+
+    <div class="phone" id="phone" data-palette="original" data-model="female">
+      <div class="canvas" id="canvas">
+
+        <!-- ============ B · LAYER BY LAYER ============ -->
+        <section class="scr scr-b" data-concept="b" aria-label="方案 B 逐件上身">
+          <div class="sb"><span>9:41</span><span class="sb-i"></span></div>
+          <div class="b-nav"><span class="back">‹</span><span class="b-title-s">AI Look</span><span></span></div>
+          <div class="b-kicker">PHOTO · FASHION ITEM PICK · LOOK</div>
+          <h1 class="b-title">See yourself<br><em>fully styled</em></h1>
+
+          <div class="b-glow"></div>
+          <div class="b-frame">
+            <div class="b-in">
+              <img class="b-fog" data-img="look" alt="">
+              <div class="b-veil"></div>
+              <div class="b-shimmer"></div>
+              <img class="b-look" data-img="look" alt="Generated look">
+              <div class="b-scan"></div>
+            </div>
+          </div>
+
+          <div class="b-selfie">
+            <div class="b-brk"><span></span><span></span><span></span><span></span></div>
+            <div class="b-selfie-img"><img data-img="selfie" alt="Your photo"></div>
+            <span class="b-selfie-label">YOUR PHOTO</span>
+          </div>
+
+          <div class="b-tag tg1 right"><div class="ph"><img data-img="top" alt="Top"></div><span>TOP ✓</span></div>
+          <div class="b-tag tg2 left"><div class="ph"><img data-img="pants" alt="Pants"></div><span>PANTS ✓</span></div>
+          <div class="b-tag tg3 right"><div class="ph"><img data-img="shoes" alt="Shoes"></div><span>SHOES ✓</span></div>
+
+          <div class="b-status" aria-live="polite"><div class="b-line" id="bChipLine"><i class="b-spark">✦</i><span id="bChipText">Reading your photo…</span><em id="bChipCount"></em></div><div class="b-steps"><i></i><i></i><i></i></div></div>
+
+          <button class="cta b-cta js-upload" type="button"><span class="spark">✦</span>Create My AI Look</button>
+          <div class="hi"></div>
+        </section>
+
+        <!-- ============ C · STYLE EQUATION ============ -->
+        <section class="scr scr-c" data-concept="c" aria-label="方案 C 风格等式">
+          <div class="sb light"><span>9:41</span><span class="sb-i"></span></div>
+          <div class="c-nav"><span class="back">‹</span><span class="c-title-s">AI Look</span><span></span></div>
+
+          <div class="c-eq" aria-label="You plus Pick For You equals Fashion Look">
+            <span class="c-l c-l1">You <span class="c-rebus"><img data-img="selfie" alt=""></span></span>
+            <span class="c-l c-l2">+ Pick For You <span class="c-rebus trio"><img data-img="top" alt=""><img data-img="pants" alt=""><img data-img="shoes" alt=""></span></span>
+            <span class="c-l c-l3">= <b>Fashion Look</b></span>
+          </div>
+
+          <div class="c-ghost g1"><img data-img="look2" alt="Another look"><span class="c-pill">LOOK 02</span></div>
+          <div class="c-ghost g2"><img data-img="look3" alt="Another look"><span class="c-pill">LOOK 03</span></div>
+          <div class="c-deck">
+            <div class="c-flip">
+              <div class="c-face c-front">
+                <div class="c-front-top">✦ AI LOOK</div>
+                <div class="c-front-selfie"><img data-img="selfie" alt=""></div>
+                <div class="c-front-row"><img data-img="top" alt=""><img data-img="pants" alt=""><img data-img="shoes" alt=""></div>
+                <div class="c-front-txt">Styling your look…</div>
+                <div class="c-front-shine"></div>
+              </div>
+              <div class="c-face c-back">
+                <img data-img="look" alt="Generated look">
+                <span class="c-pill">LOOK 01</span>
+                <div class="c-scrim"></div>
+                <strong class="c-name" data-text="lookName"></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-selfie"><img data-img="selfie" alt="Your photo"></div>
+          <div class="c-card k1"><div class="ph"><img data-img="top" alt="Top"></div><span>TOP</span></div>
+          <div class="c-card k2"><div class="ph"><img data-img="pants" alt="Pants"></div><span>PANTS</span></div>
+          <div class="c-card k3"><div class="ph"><img data-img="shoes" alt="Shoes"></div><span>SHOES</span></div>
+
+          <div class="c-items" role="group" aria-label="Items in this look: Top, Pants, Shoes">
+            <div class="c-items-head"><i></i><span>ITEMS IN THIS LOOK</span><i></i></div>
+            <ul>
+              <li><img data-img="top" alt=""><b>TOP</b></li>
+              <li><img data-img="pants" alt=""><b>PANTS</b></li>
+              <li><img data-img="shoes" alt=""><b>SHOES</b></li>
+            </ul>
+          </div>
+
+          <div class="c-sample-switch" id="cSampleSwitch" role="group" aria-label="Swipe or tap to switch model samples">
+            <button type="button" data-sample-model="female" aria-pressed="true">WOMEN</button>
+            <button type="button" data-sample-model="male" aria-pressed="false">MEN</button>
+          </div>
+
+          <button class="cta c-cta js-upload" type="button"><span class="spark">✦</span>Create My AI Look</button>
+          <div class="hi light"></div>
+        </section>
+      </div>
+
+      <!-- Shared upload guide (unchanged from the current version) -->
+      <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+      <section class="upload-sheet" id="uploadSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" hidden>
+        <div class="sheet-handle"></div><button class="sheet-close" id="closeSheet" type="button" aria-label="Close upload guide">×</button>
+        <h2 id="sheetTitle">Add Your Photo</h2><p class="sheet-subtitle">Choose a clear photo of just you.</p>
+        <div class="example-heading"><span class="example-symbol good">✓</span> Good Example</div>
+        <div class="good-example"><img src="assets/upload-good.webp" alt="Clear, well-lit photo of one person"><ul><li>Clear face</li><li>Just you</li><li>Good lighting</li><li>Clear background</li></ul></div>
+        <div class="example-heading bad-heading"><span class="example-symbol bad">×</span> Bad Examples</div>
+        <div class="bad-examples" tabindex="0" aria-label="Bad photo examples. Swipe horizontally to view more">
+          <div><div class="bad-photo"><img src="assets/upload-bad-occluded.webp" alt="Face occluded"></div><span>Face occluded</span></div>
+          <div><div class="bad-photo"><img src="assets/upload-bad-cropped.webp" alt="Face cropped"></div><span>Face cropped</span></div>
+          <div><div class="bad-photo"><img src="assets/upload-bad-small.webp" alt="Face too small"></div><span>Face too small</span></div>
+          <div><div class="bad-photo"><img src="assets/upload-bad-multiple.webp" alt="Multiple faces"></div><span>Multiple faces</span></div>
+          <div><div class="bad-photo"><img src="assets/upload-bad-no-face.webp" alt="No face"></div><span>No face</span></div>
+          <div><div class="bad-photo"><img src="assets/upload-bad-blurry.webp" alt="Blurry face"></div><span>Blurry face</span></div>
+        </div>
+        <div class="selected-photo" id="selectedPhoto" hidden><img id="selectedPreview" alt="Selected photo preview"><span id="selectedName"></span></div>
+        <div class="sheet-actions"><button class="upload-action" id="choosePhoto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="18" rx="2"/><circle cx="16.5" cy="8.5" r="1.7"/><path d="m3 17 5.5-5.5 4 4 2.6-2.6L21 18"/></svg><span id="choosePhotoLabel">Upload a Photo</span></button><span class="action-or">Or</span><button class="camera-action" id="takePhoto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l1.5-2h7L17 7h4v13H3z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Take a Photo</span></button></div>
+        <input id="photoInput" type="file" accept="image/*" hidden><input id="cameraInput" type="file" accept="image/*" capture="user" hidden>
+        <div class="home-indicator"></div>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <aside class="side-note side-note-right info-why">
+      <b>设计要点</b>
+      <ul id="infoWhy"></ul>
+      <span class="side-line"></span>
+      <span class="demo-note">点击手机画面可重播 · 图片取自现方案素材，仅作演示</span>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

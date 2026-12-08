@@ -1,0 +1,185 @@
+/* Review controls sit outside the simulated product screen. */
+.palette-switcher{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
+.palette-caption{margin-right:4px;color:#71807b;font-size:10px;font-weight:900;letter-spacing:.14em}
+.palette-choice{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid transparent;border-radius:999px;background:transparent;color:#52615e;font-size:11px;font-weight:800;white-space:nowrap}
+.palette-choice:hover{background:#ffffffa8}
+.palette-choice.is-active{border-color:#d6d7d1;background:#fff;color:#273638;box-shadow:0 3px 9px #41484c1c}
+.palette-swatch{width:17px;height:17px;flex:none;border:1px solid #ffffffc9;border-radius:50%;box-shadow:0 0 0 1px #6c707024}
+.palette-choice[data-palette="original"] .palette-swatch{background:linear-gradient(135deg,#d4aadf,#f1a8b8 55%,#f6ca88)}
+.palette-choice[data-palette="aurora"] .palette-swatch{background:linear-gradient(135deg,#aea7e9,#a3caf1 55%,#9de8d1)}
+.palette-choice[data-palette="sunset"] .palette-swatch{background:linear-gradient(135deg,#ffdd8c,#ffc5ad 55%,#e9a0a2)}
+.palette-choice[data-palette="spring"] .palette-swatch{background:linear-gradient(135deg,#91cffa,#f8ea8d 52%,#bde7bd)}
+.palette-choice[data-palette="summer-blue"] .palette-swatch{background:linear-gradient(135deg,#bceaff,#fff9d0 52%,#ffedab)}
+.palette-choice[data-palette="teal-cream"] .palette-swatch{background:linear-gradient(135deg,#6fb4bc,#b6d5d0 56%,#fff0de)}
+
+/* The instruction under Idea 1 is removed; the call to action sits near the home bar. */
+.idea-one-cta{bottom:4.7%}
+
+.phone[data-palette="aurora"]{
+  --page-gradient:radial-gradient(circle at 8% 15%,#cec9fa 0,transparent 40%),radial-gradient(circle at 92% 68%,#b6f1e2 0,transparent 43%),linear-gradient(145deg,#f9f7ff 0%,#e5eafd 52%,#e8f8ef 100%);
+  --ink:#26294a;--secondary-ink:#4d5577;--accent:#6558aa;--control-bg:#f5f7ff;--control-line:#c7c7e8;
+  --frame-gradient:linear-gradient(130deg,#a29bdf 0%,#98c9e6 55%,#a1e4d5 100%);
+  --invite-gradient:linear-gradient(145deg,#544b8ae8 0%,#5974b3e8 56%,#58aa9ae3 100%);
+  --thumbnail-gradient:linear-gradient(135deg,#b4a6e3,#b5d3f3 55%,#bcebdd);
+  --cta-gradient:linear-gradient(105deg,#6556b6 0%,#4b7fc3 52%,#369b98 100%);
+  --cta-shadow:#577ec439;--cta-text:#fff;--chip-active:#b9e9df;
+  --wordmark-ai-fill:#fffdf7;--wordmark-ai-stroke:#25304e;--wordmark-look-fill:#d7f8f3;--wordmark-look-stroke:#4d6dba;
+  --cta-zone:linear-gradient(105deg,#e9e5ff 0%,#dceefa 55%,#dff7ea 100%);
+  --vignette-top:#5869ab50;--vignette-bottom:#1d244fdc;--photo-tint:#929add35;
+  --orbit-top:#f0efff;--orbit-bottom:#e7f7f0;--center-wash:#a9b4f222;
+  --sheet-bg:#f8f9ff;--sheet-ink:#272a48;
+}
+.phone[data-palette="sunset"]{
+  --page-gradient:radial-gradient(circle at 12% 18%,#ffe2a4 0,transparent 43%),radial-gradient(circle at 92% 53%,#ffcad0 0,transparent 42%),linear-gradient(145deg,#fffaf0 0%,#ffe6d4 54%,#fff0e7 100%);
+  --ink:#43312e;--secondary-ink:#755650;--accent:#b85e54;--control-bg:#fff8ed;--control-line:#efccb8;
+  --frame-gradient:linear-gradient(130deg,#e6a586 0%,#f4c18d 55%,#eab0a8 100%);
+  --invite-gradient:linear-gradient(145deg,#a45257eb 0%,#c96a5de8 56%,#da9d63e6 100%);
+  --thumbnail-gradient:linear-gradient(135deg,#f2bd9c,#f2adb3 55%,#ffe1a6);
+  --cta-gradient:linear-gradient(105deg,#b54f71 0%,#d97362 50%,#e9a35e 100%);
+  --cta-shadow:#d9856242;--cta-text:#fff;--chip-active:#ffe1ac;
+  --wordmark-ai-fill:#fff9ec;--wordmark-ai-stroke:#513a35;--wordmark-look-fill:#ffe2d3;--wordmark-look-stroke:#bd666e;
+  --cta-zone:linear-gradient(105deg,#ffe0d4 0%,#fff0d7 55%,#ffdedc 100%);
+  --vignette-top:#ad6b6052;--vignette-bottom:#4e2728db;--photo-tint:#f0b1942c;
+  --orbit-top:#fff0e2;--orbit-bottom:#ffe5d8;--center-wash:#f3bf9322;
+  --sheet-bg:#fff9f2;--sheet-ink:#43312e;
+}
+.phone[data-palette="spring"]{
+  --page-gradient:radial-gradient(circle at 84% 15%,#fff2a1 0,transparent 42%),radial-gradient(circle at 13% 52%,#abdff6 0,transparent 42%),linear-gradient(150deg,#f7fcff 0%,#e4f4ee 55%,#f0f3d9 100%);
+  --ink:#20475c;--secondary-ink:#52718a;--accent:#3788b2;--control-bg:#f6fdff;--control-line:#b9dce5;
+  --frame-gradient:linear-gradient(130deg,#8fc5e5 0%,#a7dfdb 52%,#e4df91 100%);
+  --invite-gradient:linear-gradient(145deg,#3b7c9ce9 0%,#3f9da0e8 55%,#95aa62e5 100%);
+  --thumbnail-gradient:linear-gradient(135deg,#a3d9f4,#b3e6d1 55%,#f4ebaa);
+  --cta-gradient:linear-gradient(105deg,#2e7ea8 0%,#3a9ba6 52%,#789f62 100%);
+  --cta-shadow:#4598a83a;--cta-text:#fff;--chip-active:#dff2b2;
+  --wordmark-ai-fill:#fffef6;--wordmark-ai-stroke:#24516b;--wordmark-look-fill:#e1faf2;--wordmark-look-stroke:#2d7f92;
+  --cta-zone:linear-gradient(105deg,#d8efff 0%,#e7f6e4 55%,#f8f2c4 100%);
+  --vignette-top:#559fbb55;--vignette-bottom:#173e52df;--photo-tint:#87d5d139;
+  --orbit-top:#eefaff;--orbit-bottom:#eff5da;--center-wash:#8fd2e72a;
+  --sheet-bg:#f8fcf5;--sheet-ink:#244658;
+}
+.phone[data-palette="summer-blue"]{
+  --page-gradient:radial-gradient(circle at 7% 3%,#c6ecff 0%,transparent 30%),linear-gradient(155deg,#dbf4ff 0%,#fff9d0 36%,#fff3b7 100%);
+  --ink:#245069;--secondary-ink:#486a79;--accent:#4b91bb;--control-bg:#fffcdf;--control-line:#c4e6ee;
+  --frame-gradient:linear-gradient(140deg,#b5e3fa 0%,#d9f2ed 42%,#f9e79d 100%);
+  --invite-gradient:linear-gradient(145deg,#377fa9ed 0%,#73b6c9e9 55%,#d6c77fe9 100%);
+  --thumbnail-gradient:linear-gradient(135deg,#d4f0ff,#fff9d0 55%,#ffeeb0);
+  --cta-gradient:linear-gradient(105deg,#87cdef 0%,#c7e6d8 48%,#f6de8f 100%);
+  --cta-shadow:#6bb4d643;--cta-text:#214d63;--chip-active:#fff0b3;
+  --wordmark-ai-fill:#fff9d0;--wordmark-ai-stroke:#245069;--wordmark-look-fill:#d8f4ff;--wordmark-look-stroke:#4b91bb;
+  --cta-zone:linear-gradient(110deg,#e0f5ff 0%,#fff9d0 40%,#fff1ba 100%);
+  --sheet-bg:#fffbe5;--sheet-ink:#245069;
+}
+.phone[data-palette="teal-cream"]{
+  --page-gradient:radial-gradient(circle at 8% 7%,#6fb4bc 0%,transparent 39%),linear-gradient(160deg,#75b7be 0%,#acd4d1 39%,#e5e9df 70%,#fff0de 100%);
+  --ink:#244c52;--secondary-ink:#42636a;--accent:#367c86;--control-bg:#fff7eb;--control-line:#b6d7d3;
+  --frame-gradient:linear-gradient(140deg,#6fb4bc 0%,#b9d8d0 55%,#fff0de 100%);
+  --invite-gradient:linear-gradient(145deg,#2c6871ed 0%,#5b9ba0e9 55%,#b6b9a5e9 100%);
+  --thumbnail-gradient:linear-gradient(135deg,#82bdc2,#c6dcd3 55%,#fff0de);
+  --cta-gradient:linear-gradient(105deg,#5ea5ae 0%,#9ccaca 51%,#f5e5ce 100%);
+  --cta-shadow:#528f9770;--cta-text:#1b4349;--chip-active:#d1e5d8;
+  --wordmark-ai-fill:#fff0de;--wordmark-ai-stroke:#315e66;--wordmark-look-fill:#e8f4ef;--wordmark-look-stroke:#548d94;
+  --cta-zone:linear-gradient(110deg,#c4ddda 0%,#e1e9df 48%,#fff0de 100%);
+  --sheet-bg:#f5f7f2;--sheet-ink:#244c52;
+}
+
+/* Each palette changes the full UI, not just the background. */
+.phone:not([data-palette="original"]) .idea-one{background:var(--page-gradient)}
+.phone:not([data-palette="original"]) .idea-one-top,
+.phone:not([data-palette="original"]) .idea-one-title,
+.phone:not([data-palette="original"]) .theme-heading h1{color:var(--ink)}
+.phone:not([data-palette="original"]) .idea-one-title em{color:var(--accent)}
+.phone:not([data-palette="original"]) .idea-one-title .title-styles{color:inherit}
+.phone:not([data-palette="original"]) .theme-heading button{background:var(--control-bg);border-color:var(--control-line);color:var(--ink)}
+.phone:not([data-palette="original"]) .gallery-frame{background:var(--frame-gradient);box-shadow:0 10px 23px var(--cta-shadow)}
+.phone:not([data-palette="original"]) .looks-row>span{color:var(--secondary-ink)}
+.phone:not([data-palette="original"]) .look-thumbs button.is-active{border-color:var(--accent)}
+.phone:not([data-palette="original"]) .look-thumbs .invite-thumb{background:var(--thumbnail-gradient);color:var(--ink)}
+.phone:not([data-palette="original"]) .gallery-invite{background:var(--invite-gradient)}
+.phone:not([data-palette="original"]) .invite-cta{background:var(--control-bg);color:var(--ink)}
+.phone:not([data-palette="original"]) .primary-cta,
+.phone:not([data-palette="original"]) .upload-action{background:var(--cta-gradient);color:var(--cta-text);box-shadow:0 8px 18px var(--cta-shadow)}
+.phone:not([data-palette="original"]) .home-indicator{background:var(--ink)}
+.phone[data-palette="summer-blue"] .idea-one-title em{color:#4b91bb}
+.phone[data-palette="teal-cream"] .idea-one .phone-status,
+.phone[data-palette="teal-cream"] .idea-one-top,
+.phone[data-palette="teal-cream"] .idea-one-title,
+.phone[data-palette="teal-cream"] .idea-one .style-carousel-name{color:#fffaf0}
+.phone[data-palette="teal-cream"] .idea-one-title em{color:#fff0de}
+
+/* On the photo-led Idea 2, use the same neutral legibility vignette for every palette. */
+.phone:not([data-palette="original"]) .idea-two{background:var(--cta-zone)}
+.phone:not([data-palette="original"]) .style-cta-zone{background:var(--cta-zone)}
+.phone:not([data-palette="original"]) .style-chips button{background:#fffffff0;color:var(--ink);border-color:#ffffffee}
+.phone:not([data-palette="original"]) .style-chips button.is-active{background:var(--chip-active);color:var(--ink);border-color:#ffffffee}
+.phone:not([data-palette="original"]) .style-look-progress button.is-active{background:var(--chip-active)}
+.phone:not([data-palette="original"]) .style-wordmark:not(.style-wordmark-alt) strong{background:none;color:var(--wordmark-look-fill);-webkit-text-fill-color:var(--wordmark-look-fill);-webkit-text-stroke:1.3px var(--wordmark-look-stroke)}
+.phone:not([data-palette="original"]) .style-wordmark:not(.style-wordmark-alt) .style-spark{background:none;color:var(--wordmark-look-fill);-webkit-text-fill-color:var(--wordmark-look-fill);-webkit-text-stroke:1.2px var(--wordmark-look-stroke)}
+.phone:not([data-palette="original"]) .style-wordmark:not(.style-wordmark-alt) .style-spark::after{color:var(--wordmark-look-fill);-webkit-text-fill-color:var(--wordmark-look-fill);-webkit-text-stroke:.7px var(--wordmark-look-stroke)}
+
+/* Idea 3 uses separately rendered motion assets for each palette. */
+.phone:not([data-palette="original"]) .idea-three{background:var(--page-gradient)}
+
+.phone:not([data-palette="original"]) .upload-sheet{background:var(--sheet-bg);color:var(--sheet-ink)}
+.phone:not([data-palette="original"]) .sheet-close{color:var(--ink)}
+.phone:not([data-palette="original"]) .camera-action{color:var(--ink);border-color:var(--control-line)}
+
+@media(max-width:1100px){.review-header{flex-wrap:wrap;justify-content:center;gap:8px 20px}.palette-switcher{order:3;width:100%}}
+@media(max-width:530px){.palette-switcher{gap:2px}.palette-caption{display:none}.palette-choice{padding:6px;font-size:9px}.palette-swatch{width:14px;height:14px}}
+
+/* A light color wash keeps the six identities without competing with the looks. */
+.palette-swatch{filter:saturate(.62) brightness(1.08)}
+.phone[data-palette] .idea-one{
+  background:linear-gradient(#ffffffa6,#ffffffa6),var(--page-gradient,linear-gradient(135deg,#f5edf6 0%,#f8edeb 53%,#faf2e5 100%))
+}
+.phone[data-palette] .idea-one-title em{
+  color:color-mix(in srgb,var(--accent,#b77a83) 45%,var(--ink,#382c36))
+}
+.phone[data-palette] .gallery-frame{
+  background:linear-gradient(#ffffff85,#ffffff85),var(--frame-gradient,linear-gradient(130deg,#d9b9d7,#e8bfc0 50%,#eacda7));
+  box-shadow:0 8px 20px #51475920
+}
+.phone[data-palette] .look-thumbs .invite-thumb{
+  background:linear-gradient(#ffffff7a,#ffffff7a),var(--thumbnail-gradient,linear-gradient(135deg,#d8b9e8,#edb7bf 54%,#f4d09a))
+}
+.phone[data-palette] .gallery-invite{
+  background:linear-gradient(#ffffffb8,#ffffffb8),var(--invite-gradient,linear-gradient(130deg,#785d83,#ae7187 55%,#db9b7e));
+  color:var(--ink,#382c36)
+}
+.phone[data-palette] .primary-cta,
+.phone[data-palette] .upload-action{
+  background:linear-gradient(#ffffff7a,#ffffff7a),var(--cta-gradient,linear-gradient(100deg,#d967d1 0%,#fa696a 48%,#ffb84d 100%));
+  color:var(--ink,#382c36);box-shadow:0 7px 15px #6d64732b
+}
+.phone[data-palette] .primary-cta:hover{filter:brightness(1.03)}
+.phone[data-palette] .style-cta-zone{
+  background:linear-gradient(#ffffffa1,#ffffffa1),var(--cta-zone,linear-gradient(115deg,#f9e7f9,#ffece7 55%,#fff1db))
+}
+.phone[data-palette] .style-chips button.is-active{
+  background:color-mix(in srgb,var(--chip-active,#ffdfa9) 46%,white);
+  color:var(--ink,#382c36);
+  border-color:color-mix(in srgb,var(--accent,#b77a83) 32%,white)
+}
+.phone[data-palette="teal-cream"] .idea-one .phone-status,
+.phone[data-palette="teal-cream"] .idea-one-top,
+.phone[data-palette="teal-cream"] .idea-one-title,
+.phone[data-palette="teal-cream"] .idea-one .style-carousel-name{color:var(--ink)}
+
+/* The first three palettes keep their original bright calls to action. */
+.phone:is([data-palette="original"],[data-palette="aurora"],[data-palette="sunset"]) .primary-cta,
+.phone:is([data-palette="original"],[data-palette="aurora"],[data-palette="sunset"]) .upload-action,
+.phone:is([data-palette="original"],[data-palette="aurora"],[data-palette="sunset"]) .invite-cta{
+  background:var(--cta-gradient,linear-gradient(100deg,#d967d1 0%,#fa696a 48%,#ffb84d 100%));
+  color:#fff;box-shadow:0 8px 18px var(--cta-shadow,#df8a7d40)
+}
+.phone:is([data-palette="original"],[data-palette="aurora"],[data-palette="sunset"]) .look-thumbs .invite-thumb{
+  background:var(--thumbnail-gradient,linear-gradient(135deg,#d8b9e8,#edb7bf 54%,#f4d09a))
+}
+
+/* The YOU card gets a clean palette-colored edge instead of the dimmed photo border. */
+.phone[data-palette] .gallery-frame.is-invite>img{
+  filter:none;
+  border-color:color-mix(in srgb,var(--accent,#b77a83) 55%,white)
+}
+.phone[data-palette] .gallery-frame.is-invite .gallery-invite{
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent,#b77a83) 55%,white)
+}

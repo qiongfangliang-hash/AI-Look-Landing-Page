@@ -1,0 +1,68 @@
+/* Shared colorway tokens for the two motion concepts. Product and look photos remain untinted. */
+:root{
+  --brand:linear-gradient(100deg,#d967d1 0%,#fa696a 48%,#ffb84d 100%);
+  --accent:#d65a9b;--b-ink:#2a1f28;--cta-text:#fff;
+  --b-bg:radial-gradient(circle at 10% 8%,#f8d6f2 0,transparent 38%),radial-gradient(circle at 96% 74%,#ffe0c2 0,transparent 42%),linear-gradient(160deg,#fdf2fa,#fff4f0 55%,#fff7ea);
+  --c-bg:radial-gradient(circle at 0 0,#d967d159 0,transparent 46%),radial-gradient(circle at 100% 86%,#ffb84d38 0,transparent 46%),radial-gradient(circle at 50% 55%,#fa696a1f 0,transparent 50%),#170f1c;
+  --c-card:linear-gradient(155deg,#6d3a9c 0%,#d24f9a 52%,#ff9c5a 100%);
+  --sheet-bg:#fffaf7;
+}
+:root[data-palette="aurora"]{
+  --brand:linear-gradient(105deg,#6556b6 0%,#4b7fc3 52%,#369b98 100%);
+  --accent:#6558aa;--b-ink:#26294a;
+  --b-bg:radial-gradient(circle at 9% 12%,#d8d3fb 0,transparent 40%),radial-gradient(circle at 94% 77%,#c6eee7 0,transparent 45%),linear-gradient(155deg,#faf8ff,#eaf0ff 55%,#edfaf5);
+  --c-bg:radial-gradient(circle at 2% 3%,#5657ad68 0,transparent 48%),radial-gradient(circle at 99% 85%,#399b9770 0,transparent 45%),#111a2d;
+  --c-card:linear-gradient(155deg,#554c9b,#497ec1 54%,#45a8a0);
+  --sheet-bg:#f8f9ff;
+}
+:root[data-palette="sunset"]{
+  --brand:linear-gradient(105deg,#b54f71 0%,#d97362 50%,#e9a35e 100%);
+  --accent:#b85e54;--b-ink:#43312e;
+  --b-bg:radial-gradient(circle at 9% 9%,#ffe2b5 0,transparent 42%),radial-gradient(circle at 94% 76%,#fbd2d7 0,transparent 45%),linear-gradient(155deg,#fffaf1,#ffede2 55%,#fff3e9);
+  --c-bg:radial-gradient(circle at 0 0,#ad665670 0,transparent 47%),radial-gradient(circle at 100% 88%,#ca925666 0,transparent 48%),#241819;
+  --c-card:linear-gradient(155deg,#98566d,#d57662 55%,#e9a45e);
+  --sheet-bg:#fff9f2;
+}
+:root[data-palette="spring"]{
+  --brand:linear-gradient(105deg,#2e7ea8 0%,#3a9ba6 52%,#789f62 100%);
+  --accent:#3788b2;--b-ink:#20475c;
+  --b-bg:radial-gradient(circle at 12% 8%,#d7f2ff 0,transparent 43%),radial-gradient(circle at 91% 76%,#f7f0b8 0,transparent 43%),linear-gradient(155deg,#f9fdff,#eaf8ee 52%,#f8f8e5);
+  --c-bg:radial-gradient(circle at 0 0,#3688aa67 0,transparent 47%),radial-gradient(circle at 100% 87%,#9fa56563 0,transparent 44%),#102632;
+  --c-card:linear-gradient(155deg,#367b9e,#42a1a2 55%,#9dab69);
+  --sheet-bg:#f8fcf5;
+}
+:root[data-palette="summer-blue"]{
+  --brand:linear-gradient(105deg,#87cdef 0%,#c7e6d8 48%,#f6de8f 100%);
+  --accent:#4b91bb;--b-ink:#245069;--cta-text:#214d63;
+  --b-bg:radial-gradient(circle at 5% 5%,#d9f3ff 0,transparent 34%),linear-gradient(155deg,#e9f8ff 0%,#fffbe1 42%,#fff1b8 100%);
+  --c-bg:radial-gradient(circle at 1% 2%,#64b6d781 0,transparent 43%),radial-gradient(circle at 100% 88%,#f5d8745c 0,transparent 48%),#173044;
+  --c-card:linear-gradient(155deg,#5aa9c8,#9bcfce 54%,#efd785);
+  --sheet-bg:#fffbe5;
+}
+:root[data-palette="teal-cream"]{
+  --brand:linear-gradient(105deg,#5ea5ae 0%,#9ccaca 51%,#f5e5ce 100%);
+  --accent:#367c86;--b-ink:#244c52;--cta-text:#1b4349;
+  --b-bg:radial-gradient(circle at 8% 8%,#a9d3d3 0,transparent 42%),linear-gradient(160deg,#e6f3ef,#edf3ec 53%,#fff3e5);
+  --c-bg:radial-gradient(circle at 0 0,#4e989d70 0,transparent 49%),radial-gradient(circle at 100% 88%,#dfcda273 0,transparent 48%),#142b2d;
+  --c-card:linear-gradient(155deg,#4b8990,#88bdb8 56%,#e2d5bc);
+  --sheet-bg:#f5f7f2;
+}
+
+.scr-b{background:var(--b-bg);color:var(--b-ink)}
+.scr-c{background:var(--c-bg)}
+.b-kicker{color:var(--accent)}
+.b-brk span{border-color:var(--accent)}
+.b-line{color:var(--b-ink)}
+.b-spark,.b-line em{color:var(--accent)}
+.scr-b.s4 .b-steps i:nth-child(1),.scr-b.s6 .b-steps i:nth-child(2),.scr-b.s7 .b-steps i:nth-child(3){background:var(--accent)}
+.b-cta,.c-cta{background:var(--brand);color:var(--cta-text)}
+.c-front,.c-ghost{background:var(--c-card)}
+.c-selfie{box-shadow:0 0 40px color-mix(in srgb,var(--accent) 45%,transparent)}
+.upload-sheet{background:var(--sheet-bg)}
+.upload-action{background:var(--brand);color:var(--cta-text)}
+
+/* The parent prototype supplies the chrome and shared upload guide. */
+.embedded body{margin:0;overflow:hidden;background:transparent}
+.embedded .review-header,.embedded .side-note,.embedded .sheet-backdrop,.embedded .upload-sheet,.embedded .toast{display:none!important}
+.embedded .prototype-stage{display:block;width:100vw;height:100vh;min-height:0;margin:0;padding:0}
+.embedded .phone{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;flex:none}
