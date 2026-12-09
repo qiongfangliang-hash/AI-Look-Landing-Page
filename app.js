@@ -16,7 +16,7 @@ const notes = {
   2: ['Style Switch', 'Each style rotates through three looks. Tap a style or swipe to browse.'],
   3: ['Layer by Layer', 'Your photo and each fashion pick come together piece by piece. Tap the look to replay.'],
   4: ['Style Equation', 'Swipe between female and male samples, or watch them alternate automatically.'],
-  5: ['Style Feed', 'Swipe sideways to switch styles, choose a look below, then scroll for more shoppable looks.'],
+  5: ['Style Feed', 'See how your photo becomes a shoppable look, then scroll to explore more styles.'],
   6: ['Look Discovery', 'See how your photo becomes a look, then tap either outfit to try it on.'],
 };
 
@@ -34,8 +34,6 @@ let currentIdea = 1;
 let currentPalette = 'original';
 let galleryThemeIndex = 0;
 let galleryLookIndex = 0;
-let idea4ThemeIndex = 0;
-let idea4LookIndex = 0;
 let styleIndex = 0;
 let styleLookIndex = 0;
 let wheelLockedUntil = 0;
@@ -61,7 +59,6 @@ function scheduleCarousel() {
   carouselTimer = setTimeout(() => {
     if (currentIdea === 1) advanceGalleryLook(1);
     if (currentIdea === 2) advanceStyleLook(1);
-    if (currentIdea === 5) advanceIdea4Look(1);
   }, CAROUSEL_DELAY);
 }
 
@@ -214,41 +211,6 @@ function advanceGalleryLook(delta) {
   scheduleCarousel();
 }
 
-function renderIdea4Gallery() {
-  const theme = galleryThemes[idea4ThemeIndex];
-  const isInvite = idea4LookIndex === theme.looks.length;
-  const imageName = theme.looks[isInvite ? 0 : idea4LookIndex];
-  const hero = document.getElementById('idea4GalleryHero');
-  hero.src = asset(imageName);
-  hero.alt = `${theme.name} look ${isInvite ? 1 : idea4LookIndex + 1}`;
-  updateStyleCarousel('idea4', idea4ThemeIndex);
-  document.getElementById('idea4ThemeName').textContent = isInvite ? `YOUR ${theme.name} LOOK` : `${theme.name} 0${idea4LookIndex + 1}/0${theme.looks.length}`;
-  document.getElementById('idea4GalleryInvite').hidden = !isInvite;
-  document.getElementById('idea4GalleryInputs').hidden = isInvite;
-  document.getElementById('idea4GalleryFrame').classList.toggle('is-invite', isInvite);
-  document.getElementById('idea4GallerySource').src = asset(sourcePortrait(imageName));
-  document.getElementById('idea4GalleryProducts').innerHTML = matchingProducts(imageName);
-  document.getElementById('idea4LookThumbs').setAttribute('aria-label', `${theme.name} looks`);
-  document.getElementById('idea4LookThumbs').innerHTML = theme.looks.map((look, index) =>
-    `<button type="button" class="${index === idea4LookIndex ? 'is-active' : ''}" data-idea4-look="${index}" aria-label="Show ${theme.name} look ${index + 1} of ${theme.looks.length}" aria-pressed="${index === idea4LookIndex}"><img src="${asset(look)}" alt=""><small>0${index + 1}</small></button>`
-  ).join('') + `<button type="button" class="invite-thumb ${isInvite ? 'is-active' : ''}" data-idea4-look="${theme.looks.length}" aria-label="Try this look on yourself" aria-pressed="${isInvite}"><span>YOU</span><small>↗</small></button>`;
-  animateGalleryCard(document.getElementById('idea4GalleryFrame'));
-}
-
-function advanceIdea4Look(delta) {
-  const count = galleryThemes[idea4ThemeIndex].looks.length + 1;
-  idea4LookIndex = (idea4LookIndex + delta + count) % count;
-  renderIdea4Gallery();
-  scheduleCarousel();
-}
-
-function changeIdea4Theme(delta) {
-  idea4ThemeIndex = (idea4ThemeIndex + delta + galleryThemes.length) % galleryThemes.length;
-  idea4LookIndex = 0;
-  renderIdea4Gallery();
-  scheduleCarousel();
-}
-
 const pickTag = type => `<span class="pick-tag ${type === 'SIMILAR' ? 'is-similar' : ''}">${type}</span>`;
 const pickTryOn = (icon, label = false) => `<button class="pick-tryon ${label ? 'is-labeled' : ''} open-upload" type="button" aria-label="Try on this look"><img src="${pickAsset(icon)}" alt="">${label ? '<span>Try On</span>' : ''}</button>`;
 const pickProductMeta = (image, type = 'EXACT', brand = 'Chérie Lane') => `<div class="pick-product-meta"><img src="${pickAsset(image)}" alt="Matching fashion pick" loading="lazy"><div>${pickTag(type)}<span>${brand}</span><b>$35</b></div></div>`;
@@ -389,17 +351,7 @@ document.getElementById('lookThumbs').addEventListener('click', event => {
   renderGallery();
   scheduleCarousel();
 });
-document.getElementById('idea4PrevStyle').addEventListener('click', () => changeIdea4Theme(-1));
-document.getElementById('idea4NextStyle').addEventListener('click', () => changeIdea4Theme(1));
-document.getElementById('idea4LookThumbs').addEventListener('click', event => {
-  const button = event.target.closest('[data-idea4-look]');
-  if (!button) return;
-  idea4LookIndex = Number(button.dataset.idea4Look);
-  renderIdea4Gallery();
-  scheduleCarousel();
-});
 document.getElementById('idea4Scroll').addEventListener('scroll', updateIdea4Floating, { passive: true });
-document.getElementById('idea4BackTop').addEventListener('click', () => document.getElementById('idea4Scroll').scrollTo({ top: 0, behavior: 'auto' }));
 document.getElementById('saltViewAll').addEventListener('click', () => {
   const scroller = document.getElementById('saltScroller');
   scroller.scrollTo({ left: scroller.scrollWidth, behavior: 'smooth' });
@@ -555,41 +507,6 @@ galleryScreen.addEventListener('pointerup', event => {
 });
 galleryScreen.addEventListener('pointercancel', () => { pointerStartY = null; pointerStartX = null; });
 
-const idea4Gallery = document.getElementById('idea4GalleryFrame');
-let idea4PointerX = null;
-let idea4PointerY = null;
-let idea4PointerId = null;
-idea4Gallery.addEventListener('pointerdown', event => {
-  if ((event.pointerType === 'mouse' && event.button !== 0) || event.target?.closest?.('button')) return;
-  idea4PointerX = event.clientX;
-  idea4PointerY = event.clientY;
-  idea4PointerId = event.pointerId ?? null;
-  if (idea4PointerId !== null) {
-    try { idea4Gallery.setPointerCapture(idea4PointerId); } catch (_) { /* swipe still works if capture is unavailable */ }
-  }
-});
-idea4Gallery.addEventListener('pointerup', event => {
-  if (idea4PointerX === null || !document.getElementById('uploadSheet').hidden) return;
-  const deltaX = event.clientX - idea4PointerX;
-  const deltaY = event.clientY - idea4PointerY;
-  if (idea4PointerId !== null && idea4Gallery.hasPointerCapture?.(idea4PointerId)) idea4Gallery.releasePointerCapture(idea4PointerId);
-  idea4PointerX = null;
-  idea4PointerY = null;
-  idea4PointerId = null;
-  if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
-    event.preventDefault?.();
-    changeIdea4Theme(deltaX < 0 ? 1 : -1);
-  }
-});
-idea4Gallery.addEventListener('pointercancel', () => { idea4PointerX = null; idea4PointerY = null; idea4PointerId = null; });
-idea4Gallery.addEventListener('wheel', event => {
-  if (!document.getElementById('uploadSheet').hidden || Math.abs(event.deltaX) < 8) return;
-  const now = Date.now();
-  if (now < wheelLockedUntil) return;
-  event.preventDefault();
-  wheelLockedUntil = now + 650;
-  changeIdea4Theme(event.deltaX > 0 ? 1 : -1);
-}, { passive: false });
 galleryScreen.addEventListener('wheel', event => {
   if (!document.getElementById('uploadSheet').hidden) return;
   const now = Date.now();
@@ -623,16 +540,11 @@ document.addEventListener('keydown', event => {
     if (currentIdea === 1) changeGalleryTheme(event.key === 'ArrowRight' ? 1 : -1);
     else advanceStyleLook(event.key === 'ArrowRight' ? 1 : -1);
   }
-  if (currentIdea === 5 && (event.key === 'ArrowRight' || event.key === 'ArrowLeft') && document.activeElement.closest('.idea-four-intro')) {
-    event.preventDefault();
-    changeIdea4Theme(event.key === 'ArrowRight' ? 1 : -1);
-  }
 });
 document.addEventListener('visibilitychange', scheduleCarousel);
 document.addEventListener('visibilitychange', syncMotionFrames);
 
 renderGallery();
 renderStyle();
-renderIdea4Gallery();
 setIdea(Number(initialParams.get('idea')) || 1);
 setPalette(initialParams.get('palette') || 'original');

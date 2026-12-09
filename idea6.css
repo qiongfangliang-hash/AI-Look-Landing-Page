@@ -29,7 +29,7 @@
 .six-status-icons{font-size:12px;letter-spacing:-.07em}
 .six-nav{height:38px;margin:1px 18px 0;display:grid;grid-template-columns:35px 1fr 35px;align-items:center;border-bottom:1px solid var(--six-line)}
 .six-back{font-size:35px;font-weight:300;line-height:1;transform:translateY(-3px)}
-.six-brand{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:23px;font-weight:800;font-style:italic;letter-spacing:-.06em;white-space:nowrap}
+.six-brand{text-align:center;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:23px;font-weight:850;font-style:italic;letter-spacing:-.055em;white-space:nowrap}
 .six-brand em{font-weight:800}
 .six-intro{padding:15px 19px 0;text-align:center}
 .six-intro h1{margin:0;font-size:27px;line-height:1;font-weight:900;letter-spacing:-.055em}
@@ -39,7 +39,7 @@
 .six-description{max-width:340px;margin:11px auto 0;color:var(--six-muted);font-size:11.5px;line-height:1.3}
 .six-steps{display:grid;grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr) 17px minmax(0,1fr);align-items:start;gap:3px;max-width:326px;margin:17px auto 0}
 .six-step{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center}
-.six-step-number{position:absolute;top:-9px;left:2px;z-index:5;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#ffe7da;color:#2e2928;font-family:Georgia,"Times New Roman",serif;font-size:16px;font-weight:800;box-shadow:0 2px 5px #59435229}
+.six-step-number{position:absolute;top:-9px;left:2px;z-index:5;width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#ffe7da;color:#2e2928;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:15px;font-weight:850;box-shadow:0 2px 5px #59435229}
 .six-step-visual{width:100%;aspect-ratio:3/4;overflow:hidden;border:3px solid #fff;border-radius:11px;background:#eee7e3;box-shadow:0 8px 17px #342c3d20;transform:rotate(-3deg)}
 .six-step-visual img{display:block;width:100%;height:100%;object-fit:cover}
 .six-step-photo .six-step-visual img{object-position:center 12%}
@@ -54,27 +54,22 @@
 .six-pick-stack img:nth-child(2){right:1px;top:17px;transform:rotate(5deg);z-index:2}
 .six-pick-stack img:nth-child(3){left:20%;bottom:10px;transform:rotate(-1deg);z-index:3}
 .six-cart{position:absolute;z-index:4;right:-8px;bottom:-4px;width:45px;height:45px;overflow:visible;filter:drop-shadow(0 3px 4px #432c3350)}
-.six-feed-heading{display:flex;align-items:center;gap:9px;margin:15px 18px 10px;text-align:left}
+.six-feed-heading{display:flex;align-items:center;gap:9px;margin:18px 18px 12px;text-align:left}
 .six-feed-heading>span{color:var(--six-accent);font-size:25px;line-height:1}
 .six-feed-heading small{display:block;color:var(--six-muted);font-size:8px;font-weight:850;letter-spacing:.2em}
-.six-feed-heading h2{margin:2px 0 0;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:700;font-style:italic;line-height:1.1;letter-spacing:-.03em}
+.six-feed-heading h2{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:18px;font-weight:850;line-height:1.1;letter-spacing:-.035em}
 .six-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 10px;padding:0 14px}
 .six-look-card{min-width:0;cursor:pointer}
 .six-look-photo{position:relative;overflow:hidden;aspect-ratio:9/14.5;border-radius:10px;background:#d9d4cf;box-shadow:0 5px 14px #3a323526}
 .six-look-photo::after{content:"";position:absolute;inset:54% 0 0;background:linear-gradient(transparent,#10101880);pointer-events:none}
 .six-look-photo>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .six-look-title{position:absolute;z-index:2;left:9px;right:7px;bottom:63px;color:#fff;font-size:14px;font-weight:800;line-height:1.1;letter-spacing:-.025em;text-shadow:0 1px 4px #0009}
-.six-products{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0;margin:-50px 7px 0;padding:2px 0 7px}
+.six-products{position:relative;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-width:0;margin:-50px 7px 0;padding:2px 0 7px}
 .six-product{min-width:0;overflow:hidden;border-radius:5px;background:var(--six-surface);box-shadow:0 3px 8px #30252d1a}
 .six-product>img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#f7f3ef}
-.six-product-copy{min-width:0;min-height:62px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px 5px;text-align:center;color:var(--six-ink)}
-.six-tag{display:inline-block;padding:2px 4px;border-radius:99px;color:#fff;font-size:6.5px;font-weight:900;line-height:1.1;letter-spacing:.015em}
-.six-tag.is-exact{background:#2f9f91}
-.six-tag.is-similar{background:#367bc9}
-.six-product-copy strong,.six-product-name{display:block;max-width:100%;white-space:normal;overflow-wrap:break-word}
-.six-product-copy strong{font-size:7.5px;line-height:1.15}
-.six-product-name{color:var(--six-muted);font-size:7px;line-height:1.15}
-.six-price{margin-top:auto;white-space:nowrap;font-size:8.5px;font-weight:850;line-height:1.15}
+.six-product-copy{min-width:0;min-height:29px;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:4px 5px;color:var(--six-ink)}
+.six-product-name{min-width:0;color:var(--six-ink);font-size:9px;font-weight:750;line-height:1.1}
+.six-product-cart{width:15px;height:15px;flex:none;color:var(--six-accent)}
 .six-floating{position:absolute;z-index:29;left:5%;right:5%;bottom:31px;height:54px}
 .six-floating::before{content:"";position:absolute;left:-6%;right:-6%;top:-21px;bottom:-31px;background:linear-gradient(180deg,transparent,rgba(var(--six-veil-rgb),.84) 53%,rgba(var(--six-veil-rgb),.96));pointer-events:none}
 .six-create{position:relative;z-index:1;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:13px;background:var(--six-cta);color:var(--six-cta-ink);font-size:16px;font-weight:850;letter-spacing:.01em;box-shadow:0 9px 24px #76536952,inset 0 1px 0 #ffffff70;transition:transform .2s,filter .2s}
@@ -96,6 +91,19 @@
   .six-look-photo{aspect-ratio:3/4}
   .six-look-title{font-size:12px;bottom:60px}
   .six-products{gap:4px;margin-left:5px;margin-right:5px}
-  .six-product-copy strong{font-size:7px}
-  .six-price{font-size:8px}
+  .six-product-name{font-size:8px}
+  .six-product-cart{width:14px;height:14px}
+}
+
+/* Idea 5 reuses Idea 6's three-step story before its scrollable feed. */
+.idea-four{--six-ink:var(--feed-ink);--six-muted:var(--feed-muted);--six-line:var(--feed-line);--six-accent:var(--feed-exact);--six-brand-gradient:var(--pick-button-gradient)}
+.idea-four-intro .six-intro{padding-top:18px}
+.idea-four-intro .six-steps{max-width:345px;margin-top:32px}
+.idea-four-intro .six-step-number{background:color-mix(in srgb,var(--feed-surface) 65%,white);color:var(--feed-ink)}
+.idea-four-intro .six-step-label{color:var(--feed-ink)}
+.idea-four-intro .six-description{color:var(--feed-muted)}
+.idea-four-intro .six-brand{color:var(--feed-ink)}
+@container(max-width:350px){
+  .idea-four-intro .six-intro{padding-top:10px}
+  .idea-four-intro .six-steps{max-width:300px;margin-top:19px}
 }
