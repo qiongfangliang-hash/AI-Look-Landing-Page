@@ -123,8 +123,8 @@
 .five-step-two{position:absolute;z-index:4;left:142px;top:10px;gap:10px}
 .five-step-two span{white-space:nowrap}
 .five-step-three{position:relative;margin-top:5px}
-.five-shop-items{display:grid;grid-template-columns:44px repeat(3,76px);align-items:center;gap:8px;width:max-content;margin:6px 0 0 3px}
-.five-shop-cart{display:block;width:50px;height:50px;margin-left:-3px;color:var(--five-cart,#ee4d2d);filter:drop-shadow(0 4px 5px #3925293b);transform:rotate(-11deg);pointer-events:none}
+.five-shop-items{display:grid;grid-template-columns:54px repeat(3,76px);align-items:center;gap:8px;width:max-content;margin:6px 0 0 3px}
+.five-shop-cart{display:block;width:44px;height:44px;margin-left:1px;color:var(--five-cart,#ee4d2d);filter:drop-shadow(0 4px 5px #3925293b);transform:rotate(-11deg);pointer-events:none}
 .phone[data-palette]:not([data-palette="original"]) .idea-four{--five-cart:var(--feed-exact)}
 .five-shop-item{position:relative;min-width:0}
 .five-shop-item img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:2px solid white;border-radius:12px;background:#f3ede8;box-shadow:0 5px 13px #3c303225}
@@ -149,6 +149,6 @@
   .five-arrow{top:35.6cqw;left:14cqw}
   .five-result{top:10.3cqw;left:31cqw;right:auto;width:52cqw;height:68cqw}
   .five-step-two{top:1px;left:38.5cqw}
-  .five-shop-items{grid-template-columns:9cqw repeat(3,19.5cqw);gap:1.5cqw;margin:2px 0 0 2.8cqw}
-  .five-shop-cart{width:11cqw;height:11cqw;margin-left:-1.5cqw}
+  .five-shop-items{grid-template-columns:11cqw repeat(3,19.5cqw);gap:1.5cqw;margin:2px 0 0 2.8cqw}
+  .five-shop-cart{width:9.5cqw;height:9.5cqw;margin-left:0}
 }
