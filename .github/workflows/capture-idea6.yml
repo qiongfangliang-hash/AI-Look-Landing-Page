@@ -7,7 +7,7 @@ on:
 jobs:
   capture:
     if: contains(github.event.head_commit.message, '[capture idea6]')
-    runs-on: ubuntu-latest
+    runs-on: macos-15
     permissions:
       contents: write
     steps:
@@ -16,7 +16,7 @@ jobs:
         shell: bash
         run: |
           for attempt in {1..36}; do
-            if curl -fsSL "https://qiongfangliang-hash.github.io/AI-Look-Landing-Page/?v=${GITHUB_SHA}" | grep -q 'idea6-live-20261210'; then
+            if curl -fsSL "https://qiongfangliang-hash.github.io/AI-Look-Landing-Page/?v=${GITHUB_SHA}" | grep -q 'idea6-browser-mac-20261210'; then
               exit 0
             fi
             sleep 10
@@ -28,17 +28,17 @@ jobs:
       - name: Capture the published phone screen
         run: node .github/scripts/capture-idea6.cjs
         env:
-          CHROME_PATH: /usr/bin/google-chrome
+          CHROME_PATH: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
       - name: Upload screenshot artifact
         uses: actions/upload-artifact@v4
         with:
-          name: idea6-original-live
-          path: exports/idea6-original-live.png
+          name: idea6-original-browser-mac
+          path: exports/idea6-original-browser-mac.png
       - name: Add screenshot to repository
         shell: bash
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add exports/idea6-original-live.png
-          git commit -m 'Add actual Idea 6 screenshot [skip ci]'
+          git add exports/idea6-original-browser-mac.png
+          git commit -m 'Add Mac browser Idea 6 screenshot [skip ci]'
           git push origin HEAD:main
