@@ -8,8 +8,9 @@
   <meta name="description" content="Six interactive AI Look introduction concepts.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="palette.css">
-  <link rel="stylesheet" href="idea4.css?v=20261209-2">
-  <link rel="stylesheet" href="idea6.css?v=20261209-2">
+  <link rel="stylesheet" href="idea4.css?v=20261209-3">
+  <link rel="stylesheet" href="idea6.css?v=20261210-2">
+  <link rel="stylesheet" href="photo-flow.css?v=20261210-1">
 </head>
 <body>
   <header class="review-header">
@@ -33,12 +34,6 @@
     </nav>
   </header>
 
-  <div class="upload-variant-bar" role="group" aria-label="Add Your Photo popup design">
-    <span>ADD PHOTO POP-UP</span>
-    <button class="upload-variant-choice is-active" type="button" data-sheet-variant="buttons" aria-pressed="true">Option 1 · Buttons</button>
-    <button class="upload-variant-choice" type="button" data-sheet-variant="gallery" aria-pressed="false">Option 2 · Library</button>
-  </div>
-
   <main class="prototype-stage">
     <div class="side-note side-note-left" aria-hidden="true"><span class="side-line"></span><b id="sideTitle">Theme Gallery</b><span id="sideDescription">Browse the model looks and tap the fourth card to try a style on yourself.</span></div>
 
@@ -60,7 +55,7 @@
         </div>
         <button id="galleryNextStyle" class="style-preview is-next" type="button" aria-label="Switch to City Chic"><img id="galleryNextPreview" src="assets/city-chic.webp" alt=""></button>
         <div class="looks-row"><div class="looks-row-header"><span id="themeName">SUNLIT STYLE 01/03</span></div><div id="lookThumbs" class="look-thumbs" aria-label="Looks in the selected style"></div></div>
-        <button class="primary-cta idea-one-cta open-upload" type="button"><span class="cta-spark">✦</span> Create My AI Look</button>
+        <button class="primary-cta idea-one-cta open-upload" type="button"><span class="cta-spark" aria-hidden="true"></span> Create My AI Look</button>
         <div class="home-indicator"></div>
       </section>
 
@@ -77,7 +72,7 @@
           <div class="input-stack"><div id="styleProducts" class="style-products" aria-label="Matching fashion products"></div><span class="input-label">OUR FASHION PICKS</span></div>
         </div>
         <div class="style-content"><div id="styleChips" class="style-chips" aria-label="Choose a style"></div></div>
-        <div class="style-cta-zone"><button class="primary-cta open-upload" type="button"><span class="cta-spark">✦</span> Create My AI Look</button></div>
+        <div class="style-cta-zone"><button class="primary-cta open-upload" type="button"><span class="cta-spark" aria-hidden="true"></span> Create My AI Look</button></div>
         <div class="home-indicator"></div>
       </section>
 
@@ -94,22 +89,37 @@
           <div class="idea-four-intro">
             <div class="six-status"><span>9:41</span><span class="six-status-icons" aria-hidden="true">▮▮▮ ◕ ▰</span></div>
             <div class="six-nav"><span class="six-back" aria-hidden="true">‹</span><span class="six-brand">AI <em>Look</em></span></div>
-            <div class="six-intro">
+            <div class="six-intro five-intro">
               <h1><span>Fashion Item</span><em>Styled On You</em></h1>
-              <p class="six-description">Generate your look and shop the items in the look right away</p>
-              <div class="six-steps" aria-label="Your photo, an AI look, and fashion picks">
-                <div class="six-step six-step-photo"><span class="six-step-number">1</span><div class="six-step-visual"><img src="assets/idea6-portrait-white.jpg" alt="Your photo of the model from Idea 1 Look 01"></div><span class="six-step-label">YOUR PHOTO</span></div>
-                <span class="six-step-arrow" aria-hidden="true">➜</span>
-                <div class="six-step six-step-look"><span class="six-step-number">2</span><div class="six-step-visual"><img src="assets/escape-1.webp" alt="Idea 1 Look 01 on the same model"></div><span class="six-step-label">AI LOOK</span></div>
-                <span class="six-step-arrow" aria-hidden="true">➜</span>
-                <div class="six-step six-step-picks"><span class="six-step-number">3</span><div class="six-step-visual"><div class="six-pick-stack"><img src="assets/product-escape-1-bottom.webp" alt="Denim shorts"><img src="assets/product-escape-1-shoes.webp" alt="Sandals"><img src="assets/product-escape-1-top.webp" alt="Cream top"><svg class="six-cart" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 11h9l5 13h37l-6 22H23L16 11H6" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11h8l7 31" fill="none" stroke="#ee4d2d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 23h37l-6 23H24z" fill="#ee4d2d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M37 28v13m-6.5-6.5h13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="28" cy="54" r="6" fill="#fff"/><circle cx="46" cy="54" r="6" fill="#fff"/><circle cx="28" cy="54" r="3" fill="#ee4d2d"/><circle cx="46" cy="54" r="3" fill="#ee4d2d"/></svg></div></div><span class="six-step-label">SHOP ITEMS</span></div>
+              <div class="five-story" aria-label="How AI Look works">
+                <div class="five-step-caption"><b>01</b><span>Upload your photo</span></div>
+                <div class="five-transformation">
+                  <div class="five-source"><img src="assets/idea6-portrait-white.jpg" alt="Your photo"></div>
+                  <span class="five-arrow" aria-hidden="true"></span>
+                  <div class="five-result"><img src="assets/escape-1.webp" alt="Your generated AI look"></div>
+                  <div class="five-step-caption five-step-two"><b>02</b><span>Generate your AI looks</span></div>
+                </div>
+                <div class="five-step-caption five-step-three"><b>03</b><span>Shop looks easily</span></div>
+                <div class="five-shop-items" aria-label="Shop the fashion picks in your look">
+                  <svg class="five-shop-cart" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path d="M5 9h11l8 34h29l7-26H18" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M5 9h11l8 34h29l7-26H18" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M39 24v13m-6.5-6.5h13" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+                    <path d="M39 24v13m-6.5-6.5h13" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="28" cy="55" r="7" fill="#fff"/><circle cx="49" cy="55" r="7" fill="#fff"/>
+                    <circle cx="28" cy="55" r="4" fill="currentColor"/><circle cx="49" cy="55" r="4" fill="currentColor"/>
+                  </svg>
+                  <div class="five-shop-item"><img src="assets/product-escape-1-top.webp" alt="Cream top"></div>
+                  <div class="five-shop-item"><img src="assets/product-escape-1-bottom.webp" alt="Denim shorts"></div>
+                  <div class="five-shop-item"><img src="assets/product-escape-1-shoes.webp" alt="Sandals"></div>
+                </div>
               </div>
             </div>
-            <button id="idea4Upload" class="primary-cta idea-four-cta open-upload" type="button"><span class="cta-spark">✦</span> Create My AI Look</button>
+            <button id="idea4Upload" class="primary-cta idea-four-cta open-upload" type="button"><span class="cta-spark" aria-hidden="true"></span> Create My AI Look</button>
           </div>
           <div id="idea4Feed" class="idea-four-feed"></div>
         </div>
-        <div id="idea4Float" class="idea-four-float" hidden><button class="primary-cta idea-four-cta open-upload" type="button"><span class="cta-spark">✦</span> Create My AI Look</button></div>
+        <div id="idea4Float" class="idea-four-float" hidden><button class="primary-cta idea-four-cta open-upload" type="button"><span class="cta-spark" aria-hidden="true"></span> Create My AI Look</button></div>
         <div class="home-indicator"></div>
       </section>
 
@@ -128,75 +138,84 @@
               <div class="six-step six-step-picks"><span class="six-step-number">3</span><div class="six-step-visual"><div class="six-pick-stack"><img src="assets/product-escape-1-bottom.webp" alt="Denim shorts"><img src="assets/product-escape-1-shoes.webp" alt="Sandals"><img src="assets/product-escape-1-top.webp" alt="Cream top"><svg class="six-cart" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 11h9l5 13h37l-6 22H23L16 11H6" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 11h8l7 31" fill="none" stroke="#ee4d2d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 23h37l-6 23H24z" fill="#ee4d2d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M37 28v13m-6.5-6.5h13" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="28" cy="54" r="6" fill="#fff"/><circle cx="46" cy="54" r="6" fill="#fff"/><circle cx="28" cy="54" r="3" fill="#ee4d2d"/><circle cx="46" cy="54" r="3" fill="#ee4d2d"/></svg></div></div><span class="six-step-label">SHOP ITEMS</span></div>
             </div>
           </div>
-          <div class="six-feed-heading"><span aria-hidden="true">✦</span><h2>Explore Diverse Styles</h2></div>
+          <div class="six-feed-heading"><span aria-hidden="true"></span><h2>Explore Diverse Styles</h2></div>
           <div class="six-feed" aria-label="Two looks with matching fashion products">
-            <article class="six-look-card" role="button" tabindex="0" aria-label="Try on Gallery Edge">
-              <div class="six-look-photo"><img src="assets/idea6-look-05.jpg" alt="The model in a chocolate leather jacket and camel skirt at an art studio" loading="lazy"><span class="six-look-title">Gallery Edge</span></div>
-              <div class="six-products" aria-label="Jacket and skirt in Gallery Edge">
-                <div class="six-product"><img src="assets/idea6-product-05.jpg" alt="Chocolate leather overshirt jacket" loading="lazy"><div class="six-product-copy"><span class="six-product-name">Leather Jacket</span><svg class="six-product-cart" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 4h2.8l2.1 10.2h10.8l2-7.1H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.2" r="1.2" fill="currentColor"/><circle cx="18" cy="19.2" r="1.2" fill="currentColor"/></svg></div></div>
-                <div class="six-product"><img src="assets/idea6-product-05-skirt.jpg" alt="Camel midi skirt" loading="lazy"><div class="six-product-copy"><span class="six-product-name">Camel Skirt</span><svg class="six-product-cart" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 4h2.8l2.1 10.2h10.8l2-7.1H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.2" r="1.2" fill="currentColor"/><circle cx="18" cy="19.2" r="1.2" fill="currentColor"/></svg></div></div>
+            <article class="six-look-card" role="button" tabindex="0" aria-label="Try on Peach Café look">
+              <div class="six-look-photo"><img src="assets/idea6-look-07.png" alt="The same model in a peach camisole and cream trousers outside a café" loading="lazy"></div>
+              <div class="six-products" aria-label="Peach camisole and cream trousers">
+                <div class="six-product"><div class="six-product-image product-peach-top" role="img" aria-label="Peach lace camisole"></div><div class="six-product-copy"><span class="six-product-name">Peach Cami</span><svg class="six-product-cart" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 6h2.7l2.2 9.6h11.5l2.1-7.2H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.4" cy="20.4" r="1.25" fill="currentColor"/><circle cx="18.3" cy="20.4" r="1.25" fill="currentColor"/><path d="M22.3 1.5c.5 2.5 1.4 3.4 3.9 3.9-2.5.5-3.4 1.4-3.9 3.9-.5-2.5-1.4-3.4-3.9-3.9 2.5-.5 3.4-1.4 3.9-3.9Z" fill="currentColor"/></svg></div></div>
+                <div class="six-product"><div class="six-product-image product-peach-pants" role="img" aria-label="Cream wide leg trousers"></div><div class="six-product-copy"><span class="six-product-name">Cream Pants</span><svg class="six-product-cart" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 6h2.7l2.2 9.6h11.5l2.1-7.2H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.4" cy="20.4" r="1.25" fill="currentColor"/><circle cx="18.3" cy="20.4" r="1.25" fill="currentColor"/><path d="M22.3 1.5c.5 2.5 1.4 3.4 3.9 3.9-2.5.5-3.4 1.4-3.9 3.9-.5-2.5-1.4-3.4-3.9-3.9 2.5-.5 3.4-1.4 3.9-3.9Z" fill="currentColor"/></svg></div></div>
               </div>
             </article>
-            <article class="six-look-card" role="button" tabindex="0" aria-label="Try on Soft Bloom">
-              <div class="six-look-photo"><img src="assets/idea6-look-06.jpg" alt="The model in a pale blue blouse and floral skirt at a flower market" loading="lazy"><span class="six-look-title">Soft Bloom</span></div>
-              <div class="six-products" aria-label="Blouse and skirt in Soft Bloom">
-                <div class="six-product"><img src="assets/idea6-product-06.jpg" alt="Pale blue smocked blouse" loading="lazy"><div class="six-product-copy"><span class="six-product-name">Blue Blouse</span><svg class="six-product-cart" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 4h2.8l2.1 10.2h10.8l2-7.1H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.2" r="1.2" fill="currentColor"/><circle cx="18" cy="19.2" r="1.2" fill="currentColor"/></svg></div></div>
-                <div class="six-product"><img src="assets/idea6-product-06-skirt.jpg" alt="Floral print midi skirt" loading="lazy"><div class="six-product-copy"><span class="six-product-name">Floral Skirt</span><svg class="six-product-cart" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 4h2.8l2.1 10.2h10.8l2-7.1H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.2" r="1.2" fill="currentColor"/><circle cx="18" cy="19.2" r="1.2" fill="currentColor"/></svg></div></div>
+            <article class="six-look-card" role="button" tabindex="0" aria-label="Try on Lakeside look">
+              <div class="six-look-photo"><img src="assets/idea6-look-08-fixed.png" alt="The same model in a white shirt and blue jeans by the lake" loading="lazy"></div>
+              <div class="six-products" aria-label="White shirt and blue jeans">
+                <div class="six-product"><div class="six-product-image product-lake-shirt" role="img" aria-label="White button-down shirt"></div><div class="six-product-copy"><span class="six-product-name">White Shirt</span><svg class="six-product-cart" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 6h2.7l2.2 9.6h11.5l2.1-7.2H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.4" cy="20.4" r="1.25" fill="currentColor"/><circle cx="18.3" cy="20.4" r="1.25" fill="currentColor"/><path d="M22.3 1.5c.5 2.5 1.4 3.4 3.9 3.9-2.5.5-3.4 1.4-3.9 3.9-.5-2.5-1.4-3.4-3.9-3.9 2.5-.5 3.4-1.4 3.9-3.9Z" fill="currentColor"/></svg></div></div>
+                <div class="six-product"><div class="six-product-image product-lake-jeans" role="img" aria-label="Blue straight leg jeans"></div><div class="six-product-copy"><span class="six-product-name">Blue Jeans</span><svg class="six-product-cart" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2 6h2.7l2.2 9.6h11.5l2.1-7.2H6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.4" cy="20.4" r="1.25" fill="currentColor"/><circle cx="18.3" cy="20.4" r="1.25" fill="currentColor"/><path d="M22.3 1.5c.5 2.5 1.4 3.4 3.9 3.9-2.5.5-3.4 1.4-3.9 3.9-.5-2.5-1.4-3.4-3.9-3.9 2.5-.5 3.4-1.4 3.9-3.9Z" fill="currentColor"/></svg></div></div>
               </div>
             </article>
           </div>
         </div>
-        <div class="six-floating"><button class="six-create open-upload" type="button"><span aria-hidden="true">✦</span> Create My AI Look</button></div>
+        <div class="six-floating"><button class="six-create open-upload" type="button"><span class="cta-spark" aria-hidden="true"></span> Create My AI Look</button></div>
         <div class="home-indicator"></div>
       </section>
 
-      <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-      <section class="upload-sheet" id="uploadSheet" data-variant="buttons" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1" hidden>
-        <div class="sheet-handle"></div><button class="sheet-close" id="closeSheet" type="button" aria-label="Close upload guide">×</button>
-        <h2 id="sheetTitle">Add Your Photo</h2><p class="sheet-subtitle">Choose a clear photo of just you.</p>
-        <div class="example-heading"><span class="example-symbol good">✓</span> Good Example</div>
-        <div class="good-example"><img src="assets/upload-good.webp" alt="Clear, well-lit photo of one person"><ul><li>Clear face</li><li>Just you</li><li>Good lighting</li><li>Clear background</li></ul></div>
-        <div class="example-heading bad-heading"><span class="example-symbol bad">×</span> Bad Examples</div>
-        <div class="bad-examples" tabindex="0" aria-label="Bad photo examples. Swipe horizontally to view more">
-          <div><div class="bad-photo"><img src="assets/upload-bad-occluded.webp" alt="Person wearing a cap and dark sunglasses"></div><span>Face occluded</span></div>
-          <div><div class="bad-photo"><img src="assets/upload-bad-cropped.webp" alt="Person's face cropped by the photo edge"></div><span>Face cropped</span></div>
-          <div><div class="bad-photo"><img src="assets/upload-bad-small.webp" alt="Person too small in the photo"></div><span>Face too small</span></div>
-          <div><div class="bad-photo"><img src="assets/upload-bad-multiple.webp" alt="Two people in one photo"></div><span>Multiple faces</span></div>
-          <div><div class="bad-photo"><img src="assets/upload-bad-no-face.webp" alt="Empty scene with no person or face"></div><span>No face</span></div>
-          <div><div class="bad-photo"><img src="assets/upload-bad-blurry.webp" alt="Person's face blurred"></div><span>Blurry face</span></div>
-        </div>
-        <div class="selected-photo" id="selectedPhoto" hidden><img id="selectedPreview" alt="Selected photo preview"><span id="selectedName"></span></div>
-        <div class="sheet-actions"><button class="upload-action" id="choosePhoto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="18" rx="2"/><circle cx="16.5" cy="8.5" r="1.7"/><path d="m3 17 5.5-5.5 4 4 2.6-2.6L21 18"/></svg><span id="choosePhotoLabel">Upload a Photo</span></button><span class="action-or">Or</span><button class="camera-action" id="takePhoto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l1.5-2h7L17 7h4v13H3z"/><circle cx="12" cy="13" r="3.4"/></svg><span>Take a Photo</span></button></div>
-        <div class="gallery-picker" id="galleryPicker" hidden>
-          <div class="gallery-picker-header"><strong>Library</strong><button class="gallery-expand" id="galleryExpand" type="button" aria-controls="galleryPicker" aria-expanded="false"><span id="galleryExpandLabel">Expand Library</span><span class="gallery-expand-icon" aria-hidden="true">↑</span></button></div>
-          <div class="gallery-photo-grid" role="group" aria-label="Choose a photo from your library">
-            <button class="gallery-camera" id="galleryCamera" type="button" aria-label="Take a photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h2.6L9.2 4h5.6l1.6 2.5H19a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13.5" r="4"/></svg></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 1" aria-pressed="false"><img src="assets/idea6-portrait-white.jpg" alt="Model portrait 1"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 2" aria-pressed="false"><img src="assets/portrait-escape-1.webp" alt="Model portrait 2"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 3" aria-pressed="false"><img src="assets/portrait-male-sunlit.webp" alt="Model portrait 3"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 4" aria-pressed="false"><img src="assets/portrait-city-chic.webp" alt="Model portrait 4"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 5" aria-pressed="false"><img src="assets/portrait-sweet-2.webp" alt="Model portrait 5"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 6" aria-pressed="false"><img src="assets/portrait-male-chic.webp" alt="Model portrait 6"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 7" aria-pressed="false"><img src="assets/portrait-urban-2.webp" alt="Model portrait 7"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 8" aria-pressed="false"><img src="assets/portrait-idea3-final-look.webp" alt="Model portrait 8"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 9" aria-pressed="false"><img src="assets/portrait-escape-2.webp" alt="Model portrait 9"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 10" aria-pressed="false"><img src="assets/portrait-sweet-3.webp" alt="Model portrait 10"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 11" aria-pressed="false"><img src="assets/portrait-male-street.webp" alt="Model portrait 11"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 12" aria-pressed="false"><img src="assets/portrait-urban-3.webp" alt="Model portrait 12"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 13" aria-pressed="false"><img src="assets/portrait-escape-3.webp" alt="Model portrait 13"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 14" aria-pressed="false"><img src="assets/idea6-look-05.jpg" alt="Model portrait 14"></button>
-            <button class="gallery-photo" type="button" aria-label="Select library photo 15" aria-pressed="false"><img src="assets/idea6-look-06.jpg" alt="Model portrait 15"></button>
+      <section class="photo-library" id="uploadSheet" role="dialog" aria-modal="true" aria-label="Add Your Photo" tabindex="-1" hidden>
+        <div class="library-page" id="libraryPage">
+          <div class="library-status"><span>9:41</span><span>▮▮▮ ◕ ▰</span></div>
+          <header class="library-nav"><button id="libraryBack" type="button" aria-label="Back to AI Look">‹</button><strong>All Photos <span aria-hidden="true">⌄</span></strong><button id="libraryHelp" type="button" aria-label="Photo selection tips">?</button></header>
+          <div class="library-grid" id="libraryGrid" role="group" aria-label="Photos in your library">
+            <button class="library-camera" id="galleryCamera" type="button" aria-label="Open camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7l1.5 2h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>Camera</span></button>
+            <button class="library-photo" type="button" aria-label="Select photo 1"><img src="assets/idea6-portrait-white.jpg" alt="Portrait photo"></button>
+            <button class="library-photo" type="button" aria-label="Select photo 2"><img src="assets/portrait-escape-1.webp" alt="Portrait photo"></button>
+            <button class="library-photo" type="button" aria-label="Select photo 3"><img src="assets/portrait-male-sunlit.webp" alt="Portrait photo"></button>
+            <button class="library-photo" type="button" aria-label="Select photo 4"><img src="assets/portrait-city-chic.webp" alt="Portrait photo"></button>
+            <button class="library-photo" type="button" aria-label="Select photo 5"><img src="assets/portrait-sweet-2.webp" alt="Portrait photo"></button>
+            <button class="library-photo" type="button" aria-label="Select photo 6"><img src="assets/portrait-male-chic.webp" alt="Portrait photo"></button>
+            <button class="library-photo" type="button" aria-label="Select photo 7"><img src="assets/portrait-urban-2.webp" alt="Portrait photo"></button>
+            <button class="library-photo" type="button" aria-label="Select photo 8"><img src="assets/portrait-escape-2.webp" alt="Portrait photo"></button>
+            <button class="library-photo" type="button" aria-label="Select photo 9"><img src="assets/portrait-male-street.webp" alt="Portrait photo"></button>
           </div>
-          <button class="gallery-confirm" id="galleryConfirm" type="button" disabled>Choose a Photo</button>
+          <button class="library-use-photo" id="libraryUsePhoto" type="button" hidden>Use This Photo</button>
+          <div class="library-home"></div>
+        </div>
+        <div class="camera-page" id="cameraPage" hidden>
+          <div class="camera-status"><span>9:41</span><span>▮▮▮ ◕ ▰</span></div>
+          <button class="camera-close" id="cameraClose" type="button" aria-label="Back to library">×</button>
+          <button class="camera-switch" id="cameraSwitch" type="button" aria-label="Switch camera">▣</button>
+          <button class="camera-flash" id="cameraFlash" type="button" aria-label="Toggle flash" aria-pressed="false">ϟ</button>
+          <button class="camera-shutter" id="cameraShutter" type="button" aria-label="Take photo"></button>
+          <button class="camera-library-link" id="cameraLibrary" type="button"><img src="assets/idea6-portrait-white.jpg" alt=""><span>Library</span></button>
+          <div class="camera-home"></div>
+        </div>
+        <div class="photo-tips-overlay" id="photoTips" role="dialog" aria-modal="true" aria-labelledby="photoTipsTitle" hidden>
+          <div class="photo-tips-dim"></div>
+          <div class="photo-tips-panel">
+            <header class="photo-tips-header"><h2 id="photoTipsTitle">Photo Selection Tips</h2><button id="photoTipsClose" type="button" aria-label="Close tips">×</button></header>
+            <div class="photo-tips-content">
+              <h3><span class="tip-good-icon">✓</span>Good Example</h3>
+              <div class="tips-good"><img src="assets/upload-good.webp" alt="Clear portrait with good lighting"><ul><li>Clear face</li><li>Just you</li><li>Good lighting</li><li>Clear background</li></ul></div>
+              <h3><span class="tip-bad-icon">×</span>Bad Example</h3>
+              <div class="tips-bad">
+                <div><img src="assets/upload-bad-no-face.webp" alt="No face"><span>No face</span></div>
+                <div><img src="assets/upload-bad-occluded.webp" alt="Face occluded"><span>Face occluded</span></div>
+                <div><img src="assets/upload-bad-cropped.webp" alt="Face cropped"><span>Face cropped</span></div>
+                <div><img src="assets/upload-bad-small.webp" alt="Face too small"><span>Face too small</span></div>
+                <div><img src="assets/upload-bad-multiple.webp" alt="Multiple faces"><span>Multiple faces</span></div>
+                <div><img src="assets/upload-bad-blurry.webp" alt="Blurry face"><span>Blurry face</span></div>
+              </div>
+            </div>
+            <button class="photo-tips-confirm" id="photoTipsConfirm" type="button">Got it, upload photo</button>
+            <div class="library-home"></div>
+          </div>
         </div>
         <input id="photoInput" type="file" accept="image/*" hidden><input id="cameraInput" type="file" accept="image/*" capture="user" hidden>
-        <div class="home-indicator"></div>
       </section>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </div>
 
     <div class="side-note side-note-right" aria-hidden="true"><span>Tap <b>Create My AI Look</b> to inspect the upload guide.</span><span class="side-line"></span></div>
   </main>
-  <script src="app.js?v=20261209-2"></script>
+  <script src="app.js?v=20261209-3"></script>
 </body>
 </html>

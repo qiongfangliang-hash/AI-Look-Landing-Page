@@ -29,7 +29,7 @@ document.documentElement.classList.toggle('media-capture', ['1', '2', '3'].inclu
 document.documentElement.classList.toggle('media-capture-hd', initialParams.get('capture') === '2');
 document.documentElement.classList.toggle('media-capture-x3', initialParams.get('capture') === '3');
 const stillPreview = initialParams.get('still') === '1';
-let currentSheetVariant = initialParams.get('sheet') === 'gallery' ? 'gallery' : 'buttons';
+let currentSheetVariant = 'gallery';
 let currentIdea = 1;
 let currentPalette = 'original';
 let galleryThemeIndex = 0;
@@ -70,31 +70,26 @@ function syncPreviewUrl() {
   try { window.history.replaceState(null, '', url); } catch (_) { /* file URL previews still work without history access */ }
 }
 
-function setGalleryExpanded(expanded) {
-  const sheet = document.getElementById('uploadSheet');
-  sheet.classList.toggle('is-gallery-expanded', expanded);
-  if (!expanded && sheet.dataset.variant === 'gallery') {
-    sheet.classList.remove('has-selection');
-    document.getElementById('selectedPhoto').hidden = true;
-  }
-  const toggle = document.getElementById('galleryExpand');
-  toggle.setAttribute('aria-expanded', String(expanded));
-  document.getElementById('galleryExpandLabel').textContent = expanded ? 'View Examples' : 'Expand Library';
-  if (expanded) sheet.scrollTop = 0;
+function showPhotoTips() {
+  document.getElementById('photoTips').hidden = false;
+  document.getElementById('photoTipsClose').focus({ preventScroll: true });
 }
 
-function setSheetVariant(variant) {
-  if (!['buttons', 'gallery'].includes(variant)) return;
-  if (variant !== 'gallery') setGalleryExpanded(false);
-  currentSheetVariant = variant;
-  document.getElementById('uploadSheet').dataset.variant = variant;
-  document.getElementById('galleryPicker').hidden = variant !== 'gallery';
-  document.querySelectorAll('.upload-variant-choice').forEach(button => {
-    const active = button.dataset.sheetVariant === variant;
-    button.classList.toggle('is-active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-  syncPreviewUrl();
+function hidePhotoTips() {
+  document.getElementById('photoTips').hidden = true;
+  document.getElementById('libraryHelp').focus({ preventScroll: true });
+}
+
+function showCamera() {
+  document.getElementById('photoTips').hidden = true;
+  document.getElementById('libraryPage').hidden = true;
+  document.getElementById('cameraPage').hidden = false;
+  document.getElementById('cameraClose').focus({ preventScroll: true });
+}
+
+function showLibrary() {
+  document.getElementById('cameraPage').hidden = true;
+  document.getElementById('libraryPage').hidden = false;
 }
 
 function setPalette(palette) {
@@ -212,7 +207,7 @@ function advanceGalleryLook(delta) {
 }
 
 const pickTag = type => `<span class="pick-tag ${type === 'SIMILAR' ? 'is-similar' : ''}">${type}</span>`;
-const pickTryOn = (icon, label = false) => `<button class="pick-tryon ${label ? 'is-labeled' : ''} open-upload" type="button" aria-label="Try on this look"><img src="${pickAsset(icon)}" alt="">${label ? '<span>Try On</span>' : ''}</button>`;
+const pickTryOn = (_icon, label = false) => `<button class="pick-tryon ${label ? 'is-labeled' : ''} open-upload" type="button" aria-label="Try on this look"><span class="cta-spark" aria-hidden="true"></span>${label ? '<span>Try On</span>' : ''}</button>`;
 const pickProductMeta = (image, type = 'EXACT', brand = 'Chérie Lane') => `<div class="pick-product-meta"><img src="${pickAsset(image)}" alt="Matching fashion pick" loading="lazy"><div>${pickTag(type)}<span>${brand}</span><b>$35</b></div></div>`;
 const pickGridCard = (hero, product, type, icon, alt) => `<article class="pick-grid-card"><div class="pick-grid-photo"><img src="${pickAsset(hero)}" alt="${alt}" loading="lazy">${pickTryOn(icon)}</div>${pickProductMeta(product, type)}</article>`;
 const topProduct = image => `<div class="top-pick-product"><img src="${pickAsset(image)}" alt="Matching fashion product" loading="lazy">${pickTag('EXACT')}<span>Fabrique</span><b>$35</b></div>`;
@@ -299,19 +294,24 @@ function advanceStyleLook(delta) {
 function openSheet() {
   clearTimeout(carouselTimer);
   previousFocus = document.activeElement;
-  setSheetVariant(currentSheetVariant);
-  document.getElementById('sheetBackdrop').hidden = false;
+  if (gallerySelectedButton) {
+    gallerySelectedButton.classList.remove('is-selected');
+    gallerySelectedButton.setAttribute('aria-pressed', 'false');
+    gallerySelectedButton = null;
+  }
+  document.getElementById('libraryUsePhoto').hidden = true;
+  showLibrary();
   document.getElementById('uploadSheet').hidden = false;
-  document.getElementById('uploadSheet').focus({ preventScroll: true });
+  showPhotoTips();
   syncMotionFrames();
 }
 
 function closeSheet(restoreFocus = true) {
   const sheet = document.getElementById('uploadSheet');
   const wasOpen = !sheet.hidden;
-  setGalleryExpanded(false);
   sheet.hidden = true;
-  document.getElementById('sheetBackdrop').hidden = true;
+  document.getElementById('photoTips').hidden = true;
+  showLibrary();
   if (wasOpen && restoreFocus && previousFocus?.focus) previousFocus.focus();
   if (wasOpen) syncMotionFrames();
   if (wasOpen) scheduleCarousel();
@@ -328,15 +328,33 @@ function showToast(message) {
 function useSelectedFile(file) {
   if (!file) return;
   if (!file.type.startsWith('image/')) { showToast('Please choose an image.'); return; }
+  document.querySelector('.library-photo.is-uploaded')?.remove();
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = URL.createObjectURL(file);
-  document.getElementById('selectedPreview').src = previewUrl;
-  document.getElementById('selectedName').textContent = file.name || 'Photo selected';
-  document.getElementById('selectedPhoto').hidden = false;
-  document.getElementById('uploadSheet').classList.add('has-selection');
-  document.getElementById('choosePhotoLabel').textContent = 'Change Photo';
-  showToast('Photo selected');
-  if (currentSheetVariant === 'gallery') closeSheet();
+  showLibrary();
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'library-photo is-uploaded';
+  button.setAttribute('aria-label', 'Select uploaded photo');
+  const image = document.createElement('img');
+  image.src = previewUrl;
+  image.alt = file.name || 'Uploaded photo';
+  button.append(image);
+  document.getElementById('libraryGrid').insertBefore(button, document.getElementById('libraryGrid').children[1]);
+  button.addEventListener('click', () => selectLibraryPhoto(button));
+  selectLibraryPhoto(button);
+  showToast('Photo added to Library');
+}
+
+function selectLibraryPhoto(button) {
+  if (gallerySelectedButton) {
+    gallerySelectedButton.classList.remove('is-selected');
+    gallerySelectedButton.setAttribute('aria-pressed', 'false');
+  }
+  gallerySelectedButton = button;
+  button.classList.add('is-selected');
+  button.setAttribute('aria-pressed', 'true');
+  document.getElementById('libraryUsePhoto').hidden = false;
 }
 
 renderIdea4Feed();
@@ -379,10 +397,6 @@ document.getElementById('styleLookProgress').addEventListener('click', event => 
   scheduleCarousel();
 });
 document.querySelectorAll('.open-upload').forEach(button => button.addEventListener('click', openSheet));
-document.querySelectorAll('.upload-variant-choice').forEach(button => button.addEventListener('click', () => {
-  setSheetVariant(button.dataset.sheetVariant);
-  openSheet();
-}));
 document.querySelectorAll('.six-look-card').forEach(card => {
   card.addEventListener('click', openSheet);
   card.addEventListener('keydown', event => {
@@ -396,104 +410,29 @@ window.addEventListener('message', event => {
   if (![...motionFrames.values()].some(frame => frame.contentWindow === event.source)) return;
   if (event.data?.type === 'ai-look-open-upload') openSheet();
 });
-document.getElementById('closeSheet').addEventListener('click', () => closeSheet());
-document.getElementById('sheetBackdrop').addEventListener('click', () => closeSheet());
-document.getElementById('choosePhoto').addEventListener('click', () => document.getElementById('photoInput').click());
-document.getElementById('takePhoto').addEventListener('click', () => document.getElementById('cameraInput').click());
-document.getElementById('galleryExpand').addEventListener('click', () => {
-  const sheet = document.getElementById('uploadSheet');
-  setGalleryExpanded(!sheet.classList.contains('is-gallery-expanded'));
+document.getElementById('libraryBack').addEventListener('click', () => closeSheet());
+document.getElementById('libraryHelp').addEventListener('click', showPhotoTips);
+document.getElementById('photoTipsClose').addEventListener('click', hidePhotoTips);
+document.getElementById('photoTipsConfirm').addEventListener('click', hidePhotoTips);
+document.getElementById('galleryCamera').addEventListener('click', showCamera);
+document.getElementById('cameraClose').addEventListener('click', showLibrary);
+document.getElementById('cameraLibrary').addEventListener('click', showLibrary);
+document.getElementById('cameraShutter').addEventListener('click', () => document.getElementById('cameraInput').click());
+document.getElementById('cameraSwitch').addEventListener('click', () => showToast('Camera switched'));
+document.getElementById('cameraFlash').addEventListener('click', event => {
+  const button = event.currentTarget;
+  const on = button.getAttribute('aria-pressed') !== 'true';
+  button.setAttribute('aria-pressed', String(on));
+  showToast(on ? 'Flash on' : 'Flash off');
 });
-document.getElementById('galleryCamera').addEventListener('click', () => document.getElementById('cameraInput').click());
-const galleryPicker = document.getElementById('galleryPicker');
-const galleryPhotoGrid = galleryPicker.querySelector('.gallery-photo-grid');
-const gallerySheet = document.getElementById('uploadSheet');
-let galleryDrag = null;
-let gallerySuppressClickUntil = 0;
-function endGalleryDrag(event) {
-  if (!galleryDrag || galleryDrag.id !== event.pointerId) return;
-  const deltaX = event.clientX - galleryDrag.x;
-  const deltaY = event.clientY - galleryDrag.y;
-  if (!galleryDrag.handled && !galleryDrag.scrolling && Math.abs(deltaY) > 35 && Math.abs(deltaY) > Math.abs(deltaX)) {
-    setGalleryExpanded(deltaY < 0);
-    gallerySuppressClickUntil = performance.now() + 350;
-  }
-  if (gallerySheet.hasPointerCapture?.(event.pointerId)) gallerySheet.releasePointerCapture(event.pointerId);
-  galleryDrag = null;
-}
-gallerySheet.addEventListener('pointerdown', event => {
-  if (gallerySheet.dataset.variant !== 'gallery' || gallerySheet.hidden || event.target.closest('#closeSheet')) return;
-  if (event.button !== undefined && event.button !== 0) return;
-  galleryDrag = { id: event.pointerId, x: event.clientX, y: event.clientY, scrollTop: galleryPhotoGrid.scrollTop, handled: false, scrolling: false, inGrid: !!event.target.closest('.gallery-photo-grid') };
-});
-gallerySheet.addEventListener('pointermove', event => {
-  if (!galleryDrag || galleryDrag.id !== event.pointerId || galleryDrag.handled) return;
-  const deltaX = event.clientX - galleryDrag.x;
-  const deltaY = event.clientY - galleryDrag.y;
-  if (Math.abs(deltaY) < 8 || Math.abs(deltaY) <= Math.abs(deltaX)) return;
-  if (event.cancelable) event.preventDefault();
-  if (!gallerySheet.hasPointerCapture?.(event.pointerId)) gallerySheet.setPointerCapture(event.pointerId);
-  gallerySuppressClickUntil = performance.now() + 350;
-  const expanded = gallerySheet.classList.contains('is-gallery-expanded');
-  if (!expanded && deltaY < -35) {
-    setGalleryExpanded(true);
-    galleryDrag.handled = true;
-  } else if (expanded && deltaY > 35) {
-    setGalleryExpanded(false);
-    galleryDrag.handled = true;
-  } else if (expanded && deltaY < 0 && galleryDrag.inGrid) {
-    galleryDrag.scrolling = true;
-    galleryPhotoGrid.scrollTop = galleryDrag.scrollTop - deltaY;
-  }
-});
-gallerySheet.addEventListener('pointerup', endGalleryDrag);
-document.addEventListener('pointerup', endGalleryDrag);
-gallerySheet.addEventListener('pointercancel', event => {
-  if (galleryDrag?.id === event.pointerId) galleryDrag = null;
-});
-gallerySheet.addEventListener('click', event => {
-  if (performance.now() < gallerySuppressClickUntil) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-  }
-}, true);
-galleryPicker.querySelectorAll('img').forEach(image => {
-  image.draggable = false;
-  image.addEventListener('dragstart', event => event.preventDefault());
-});
-gallerySheet.addEventListener('wheel', event => {
-  if (gallerySheet.dataset.variant !== 'gallery' || gallerySheet.hidden || event.target.closest('.bad-examples')) return;
-  if (Math.abs(event.deltaY) < 10) return;
-  const expanded = gallerySheet.classList.contains('is-gallery-expanded');
-  if (!expanded && event.deltaY > 0) setGalleryExpanded(true);
-  else if (expanded && event.deltaY < 0 && galleryPhotoGrid.scrollTop <= 0) setGalleryExpanded(false);
-  else if (expanded) galleryPhotoGrid.scrollTop += event.deltaY;
-  event.preventDefault();
-}, { passive: false });
-document.querySelectorAll('.gallery-photo').forEach(button => button.addEventListener('click', () => {
-  if (gallerySelectedButton) {
-    gallerySelectedButton.classList.remove('is-selected');
-    gallerySelectedButton.setAttribute('aria-pressed', 'false');
-  }
-  gallerySelectedButton = button;
-  button.classList.add('is-selected');
-  button.setAttribute('aria-pressed', 'true');
-  const confirm = document.getElementById('galleryConfirm');
-  confirm.disabled = false;
-  confirm.textContent = 'Use This Photo';
-}));
-document.getElementById('galleryConfirm').addEventListener('click', () => {
+document.querySelectorAll('.library-photo').forEach(button => button.addEventListener('click', () => selectLibraryPhoto(button)));
+document.getElementById('libraryUsePhoto').addEventListener('click', () => {
   if (!gallerySelectedButton) return;
-  document.getElementById('selectedPreview').src = gallerySelectedButton.querySelector('img').src;
-  document.getElementById('selectedName').textContent = 'Photo selected from album';
-  document.getElementById('selectedPhoto').hidden = false;
-  document.getElementById('uploadSheet').classList.add('has-selection');
   closeSheet();
-  showToast('Photo selected');
+  showToast('Photo selected — ready to create your AI Look');
 });
 document.getElementById('photoInput').addEventListener('change', event => useSelectedFile(event.target.files?.[0]));
 document.getElementById('cameraInput').addEventListener('change', event => useSelectedFile(event.target.files?.[0]));
-setSheetVariant(currentSheetVariant);
 
 const galleryScreen = document.getElementById('screen1');
 galleryScreen.addEventListener('pointerdown', event => { pointerStartY = event.clientY; pointerStartX = event.clientX; });
@@ -527,6 +466,8 @@ styleScreen.addEventListener('pointerup', event => {
 styleScreen.addEventListener('pointercancel', () => { stylePointerStartX = null; });
 
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !document.getElementById('photoTips').hidden) { hidePhotoTips(); return; }
+  if (event.key === 'Escape' && !document.getElementById('cameraPage').hidden) { showLibrary(); return; }
   if (event.key === 'Escape') { closeSheet(); return; }
   if (!document.getElementById('uploadSheet').hidden) return;
   if (initialParams.get('capture') === '3' && currentIdea === 5 && ['ArrowDown', 'ArrowUp'].includes(event.key)) {

@@ -100,7 +100,8 @@
 .pick-tryon::before{content:"";position:absolute;inset:0;padding:2px;border-radius:inherit;background:var(--pick-button-gradient);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none}
 .pick-tryon:hover{filter:brightness(1.13)}
 .pick-tryon:active{transform:scale(.96)}
-.pick-tryon img,.pick-heart img{display:block;width:18px;height:18px;flex:none}
+.pick-tryon .cta-spark{width:16px;height:16px}
+.pick-heart img{display:block;width:18px;height:18px;flex:none}
 .pick-tryon.is-labeled{width:auto;min-width:79px;gap:4px;padding:7px 10px 7px 8px;color:#fff;font-size:12px;line-height:14px;white-space:nowrap}
 .pick-heart{border:1px solid #ffffff80;background:#0006;backdrop-filter:blur(4px)}
 .pick-heart[aria-pressed="true"]{background:#dc6b79;border-color:#fff}

@@ -29,7 +29,7 @@ button:focus-visible{outline:3px solid #b647a8;outline-offset:3px}
 .primary-cta{border:0;border-radius:13px;background:linear-gradient(100deg,#d967d1 0%,#fa696a 48%,#ffb84d 100%);color:white;height:100%;width:100%;display:flex;justify-content:center;align-items:center;gap:10px;font-size:4.25cqw;font-weight:850;box-shadow:0 8px 16px #df8a7d2b;transition:filter .2s,transform .2s}
 .primary-cta:hover{filter:saturate(1.12) brightness(1.03)}
 .primary-cta:active{transform:scale(.98)}
-.cta-spark{font-size:5.2cqw;line-height:1}
+.cta-spark{display:inline-block;flex:none;width:5.2cqw;height:5.2cqw;background:currentColor;-webkit-mask:url("assets/cta-sparkle.svg") center/contain no-repeat;mask:url("assets/cta-sparkle.svg") center/contain no-repeat}
 
 /* Idea 1: theme gallery */
 .idea-one{background:linear-gradient(135deg,#f8e8fa 0%,#ffe9e8 53%,#fff0d7 100%);touch-action:none}

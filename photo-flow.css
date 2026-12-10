@@ -1,0 +1,55 @@
+/* The Add Photo entry now opens a full library with a separate education dialog. */
+.photo-library{position:absolute;inset:0;z-index:50;overflow:hidden;background:#fbf9fb;color:#29272b;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.photo-library[hidden],.photo-library [hidden]{display:none!important}
+.library-page,.camera-page{position:absolute;inset:0}
+.library-status,.camera-status{height:45px;padding:17px 22px 0;display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;font-weight:750}
+.library-nav{height:55px;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;background:#fff}
+.library-nav>strong{font-size:17px;font-weight:750;text-align:center}
+.library-nav>strong span{font-size:11px}
+.library-nav button{border:0;background:none;color:#242328}
+.library-nav button:first-child{font-size:35px;font-weight:300;line-height:1;transform:translateY(-2px)}
+.library-nav button:last-child{justify-self:center;width:25px;height:25px;display:grid;place-items:center;border:1.8px solid currentColor;border-radius:50%;font-size:18px;font-weight:650;line-height:1}
+.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-content:start;max-height:calc(100% - 100px);overflow-y:auto}
+.library-grid button{position:relative;display:block;aspect-ratio:1;border:0;padding:0;overflow:hidden;background:#ece9eb}
+.library-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
+.library-photo.is-selected::after{content:"✓";position:absolute;top:6px;right:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#ee4d2d;color:#fff;font-size:15px;font-weight:800}
+.library-photo.is-selected{outline:3px solid #ee4d2d;outline-offset:-3px}
+.library-camera{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#f5f2f5!important;color:#58545a}
+.library-camera svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.library-camera span{font-size:12px;font-weight:650}
+.library-use-photo{position:absolute;bottom:32px;left:5%;width:90%;height:47px;border:0;border-radius:10px;background:#ee4d2d;color:#fff;font-size:15px;font-weight:750;box-shadow:0 6px 18px #5e3a3333}
+.library-home,.camera-home{position:absolute;bottom:8px;left:50%;width:105px;height:4px;border-radius:5px;background:#181719;transform:translateX(-50%)}
+
+.photo-tips-overlay{position:absolute;inset:0;z-index:5}
+.photo-tips-dim{position:absolute;inset:0;background:#211d2282;backdrop-filter:blur(2px)}
+.photo-tips-panel{position:absolute;bottom:0;left:0;right:0;height:75%;min-height:570px;display:flex;flex-direction:column;overflow:hidden;border-radius:17px 17px 0 0;background:#fff;color:#28262a;box-shadow:0 -9px 30px #211b2638}
+.photo-tips-header{position:relative;flex:0 0 56px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e9e7e8}
+.photo-tips-header h2{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em}
+.photo-tips-header button{position:absolute;right:12px;top:5px;width:46px;height:46px;border:0;background:transparent;color:#1b1b1d;font-size:31px;font-weight:300;line-height:1}
+.photo-tips-content{flex:1;min-height:0;overflow-y:auto;padding:13px 18px 3px}
+.photo-tips-content h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;font-weight:750}
+.tip-good-icon,.tip-bad-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;color:#fff;font-size:18px;line-height:1}
+.tip-good-icon{background:#35c897}.tip-bad-icon{background:#f66d78}
+.tips-good{display:flex;align-items:center;gap:17px;margin-bottom:17px}
+.tips-good img{flex:0 0 113px;width:113px;height:113px;object-fit:cover;border-radius:4px}
+.tips-good ul{margin:0;padding-left:17px;color:#605c61;font-size:12px;line-height:2.1}
+.tips-bad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px 21px}
+.tips-bad>div{min-width:0;text-align:center}
+.tips-bad img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;background:#eee}
+.tips-bad span{display:block;margin-top:4px;color:#666168;font-size:10px;line-height:1.15;white-space:nowrap}
+.photo-tips-confirm{flex:0 0 45px;margin:8px 14px 26px;border:0;border-radius:6px;background:#ee4d2d;color:#fff;font-size:15px;font-weight:750}
+.photo-tips-panel>.library-home{bottom:8px}
+
+.camera-page{background:#c8a798 url('assets/camera-interior.png') center/cover no-repeat;color:#fff}
+.camera-page::before{content:"";position:absolute;inset:0;background:linear-gradient(#0005 0%,transparent 18%,transparent 74%,#0005 100%);pointer-events:none}
+.camera-status{position:relative;z-index:1;background:#090909;color:#fff}
+.camera-page button{position:absolute;z-index:2;border:0;background:transparent;color:#fff}
+.camera-close{top:59px;left:15px;font-size:37px;font-weight:200;line-height:1}
+.camera-switch{top:66px;right:20px;font-size:32px;line-height:1}
+.camera-flash{top:113px;right:20px;font-size:31px;line-height:1}
+.camera-flash[aria-pressed="true"]{color:#ffe395}
+.camera-shutter{bottom:47px;left:50%;width:75px;height:75px;border:5px solid #fff!important;border-radius:50%;background:#fff!important;box-shadow:0 0 0 5px #ffffff87;transform:translateX(-50%)}
+.camera-library-link{bottom:53px;right:18px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.camera-library-link img{width:41px;height:41px;border:2px solid #fff;border-radius:5px;object-fit:cover}
+.camera-home{background:#fff}
+@container(max-width:350px){.photo-tips-panel{min-height:530px}.tips-good img{flex-basis:95px;width:95px;height:95px}.tips-bad{gap:8px 15px}.tips-bad span{font-size:9px}}
