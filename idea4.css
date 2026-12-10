@@ -250,3 +250,14 @@
 }
 .phone:is([data-palette="original"],[data-palette="aurora"],[data-palette="sunset"]) .idea-four-cta{color:#fff}
 .phone:is([data-palette="original"],[data-palette="aurora"],[data-palette="sunset"]) .pick-float-upload img{filter:none}
+
+/* Keep the item information visually attached to each look in the feed. */
+.idea-four .pick-horizontal-card,.idea-four .pick-grid-card{border-radius:8px}
+.phone[data-palette] .idea-four .pick-horizontal-card .pick-product-meta,
+.phone[data-palette] .idea-four .pick-grid-card .pick-product-meta{
+  border:1px solid color-mix(in srgb,var(--feed-line) 85%,var(--feed-ink));
+  border-top:0;
+  border-radius:0 0 8px 8px;
+  background:color-mix(in srgb,var(--feed-surface) 92%,white);
+  box-shadow:0 5px 12px #3b2b3218;
+}

@@ -12,6 +12,17 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Wait for updated page
+        shell: bash
+        run: |
+          for attempt in {1..36}; do
+            if curl -fsSL "https://qiongfangliang-hash.github.io/AI-Look-Landing-Page/?v=${GITHUB_SHA}" | grep -q 'idea5-arrow-card-badexample-20261210'; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'The updated GitHub Pages version was not available in time.' >&2
+          exit 1
       - name: Install browser capture dependency
         run: npm install --no-save --no-package-lock playwright-core@1.62.1
       - name: Ensure GIF encoder is available
@@ -20,16 +31,19 @@ jobs:
         run: node .github/scripts/capture-idea5-gif.cjs
         env:
           CHROME_PATH: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
-      - name: Upload GIF artifact
+      - name: Upload media artifact
         uses: actions/upload-artifact@v4
         with:
-          name: idea5-original-scroll-current
-          path: exports/idea5-original-scroll-current.gif
-      - name: Add GIF to repository
+          name: idea5-fixed-media
+          path: |
+            exports/idea5-original-scroll-fixed.gif
+            exports/idea5-original-current.png
+            exports/add-photo-tips-current.png
+      - name: Add media to repository
         shell: bash
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add exports/idea5-original-scroll-current.gif
-          git commit -m 'Add current Idea 5 scroll GIF [skip ci]'
+          git add exports/idea5-original-scroll-fixed.gif exports/idea5-original-current.png exports/add-photo-tips-current.png
+          git commit -m 'Add corrected Idea 5 GIF and popup screenshots [skip ci]'
           git push origin HEAD:main

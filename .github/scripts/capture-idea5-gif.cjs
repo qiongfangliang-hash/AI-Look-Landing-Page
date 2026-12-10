@@ -5,7 +5,9 @@ const { chromium } = require('playwright-core');
 
 const root = path.resolve(__dirname, '../..');
 const frames = path.join(root, 'exports/idea5-gif-frames');
-const output = path.join(root, 'exports/idea5-original-scroll-current.gif');
+const output = path.join(root, 'exports/idea5-original-scroll-fixed.gif');
+const ideaScreenshot = path.join(root, 'exports/idea5-original-current.png');
+const tipsScreenshot = path.join(root, 'exports/add-photo-tips-current.png');
 const url = 'https://qiongfangliang-hash.github.io/AI-Look-Landing-Page/?idea=5&palette=original&still=1';
 const chrome = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const fps = 16;
@@ -20,7 +22,7 @@ function progressAt(seconds) {
 
 async function encode(width, colors) {
   await new Promise((resolve, reject) => {
-    const filter = `[0:v]scale=${width}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=${colors}:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3`;
+    const filter = `[0:v]scale=${width}:-2:flags=lanczos,split[a][b];[a]palettegen=max_colors=${colors}:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a`;
     const proc = spawn('ffmpeg', [
       '-hide_banner', '-loglevel', 'error', '-y', '-framerate', String(fps),
       '-i', path.join(frames, 'frame-%04d.png'),
@@ -51,6 +53,7 @@ async function encode(width, colors) {
     if (Math.round(dimensions.phone.width) !== 390 || Math.round(dimensions.phone.height) !== 844 || dimensions.maxScroll < 500) {
       throw new Error(`Unexpected layout: ${JSON.stringify(dimensions)}`);
     }
+    await page.locator('#phone').screenshot({ path: ideaScreenshot, animations: 'disabled' });
     console.log(`Capturing ${totalFrames} frames, scroll range ${dimensions.maxScroll}px`);
     for (let frame = 0; frame < totalFrames; frame++) {
       const progress = progressAt(frame / fps);
@@ -62,10 +65,16 @@ async function encode(width, colors) {
       await page.locator('#phone').screenshot({ path: path.join(frames, `frame-${String(frame).padStart(4, '0')}.png`), animations: 'disabled' });
       if (frame % 32 === 0) console.log(`Frame ${frame + 1}/${totalFrames}`);
     }
+    await page.locator('#idea4Float button').click();
+    await page.locator('#photoTips').waitFor({ state: 'visible' });
+    const badWidths = await page.locator('.tips-bad img').evaluateAll(images => images.map(image => image.naturalWidth));
+    if (badWidths.length !== 6 || badWidths.some(width => width === 0)) throw new Error(`Bad example failed to load: ${badWidths}`);
+    await page.locator('#phone').screenshot({ path: tipsScreenshot, animations: 'disabled' });
+    console.log(`Captured popup with six loaded examples: ${badWidths.join(', ')}`);
   } finally {
     await browser.close();
   }
-  await encode(780, 128);
-  if ((await fs.stat(output)).size > 48 * 1024 * 1024) await encode(720, 96);
+  await encode(780, 256);
+  if ((await fs.stat(output)).size > 48 * 1024 * 1024) await encode(720, 192);
   console.log(`Saved ${output} (${(await fs.stat(output)).size} bytes)`);
 })().catch(error => { console.error(error); process.exitCode = 1; });
