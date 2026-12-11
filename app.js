@@ -17,7 +17,7 @@ const notes = {
   3: ['Layer by Layer', 'Your photo and each fashion pick come together piece by piece. Tap the look to replay.'],
   4: ['Style Equation', 'Swipe between female and male samples, or watch them alternate automatically.'],
   5: ['Style Feed', 'See how your photo becomes a shoppable look, then scroll to explore more styles.'],
-  6: ['Look Discovery', 'See how your photo becomes a look, then tap either outfit to try it on.'],
+  6: ['Look Discovery', 'See how your photo becomes a look, with matching fashion picks below.'],
 };
 
 const tabs = [...document.querySelectorAll('.concept-tab')];
@@ -67,6 +67,7 @@ function syncPreviewUrl() {
   url.searchParams.set('idea', currentIdea);
   url.searchParams.set('palette', currentPalette);
   url.searchParams.set('sheet', currentSheetVariant);
+  url.searchParams.delete('icon');
   try { window.history.replaceState(null, '', url); } catch (_) { /* file URL previews still work without history access */ }
 }
 
@@ -207,7 +208,8 @@ function advanceGalleryLook(delta) {
 }
 
 const pickTag = type => `<span class="pick-tag ${type === 'SIMILAR' ? 'is-similar' : ''}">${type}</span>`;
-const pickTryOn = (_icon, label = false) => `<button class="pick-tryon ${label ? 'is-labeled' : ''} open-upload" type="button" aria-label="Try on this look"><span class="cta-spark" aria-hidden="true"></span>${label ? '<span>Try On</span>' : ''}</button>`;
+const tryOnSpark = '<svg class="tryon-spark" viewBox="0 0 72 68" aria-hidden="true" focusable="false"><path d="M31 5c1.5 0 2.2 1.6 2.8 3.7l4.1 14.2c1 3.7 3.1 5.8 6.8 6.8l14.2 4.1c2.1.6 3.7 1.3 3.7 2.8s-1.6 2.2-3.7 2.8l-14.2 4.1c-3.7 1-5.8 3.1-6.8 6.8l-4.1 14.2c-.6 2.1-1.3 3.7-2.8 3.7s-2.2-1.6-2.8-3.7l-4.1-14.2c-1-3.7-3.1-5.8-6.8-6.8L3.1 39.4C1 38.8-.6 38.1-.6 36.6s1.6-2.2 3.7-2.8l14.2-4.1c3.7-1 5.8-3.1 6.8-6.8l4.1-14.2C28.8 6.6 29.5 5 31 5Z"/><path d="M60 2c.7 0 1.1.9 1.4 2l1.2 4c.4 1.4 1.3 2.3 2.7 2.7l4 1.2c1.1.3 2 .7 2 1.4s-.9 1.1-2 1.4l-4 1.2c-1.4.4-2.3 1.3-2.7 2.7l-1.2 4c-.3 1.1-.7 2-1.4 2s-1.1-.9-1.4-2l-1.2-4c-.4-1.4-1.3-2.3-2.7-2.7l-4-1.2c-1.1-.3-2-.7-2-1.4s.9-1.1 2-1.4l4-1.2c1.4-.4 2.3-1.3 2.7-2.7l1.2-4c.3-1.1.7-2 1.4-2Z"/></svg>';
+const pickTryOn = (_icon, label = false) => `<button class="pick-tryon ${label ? 'is-labeled' : ''} open-upload" type="button" aria-label="Try on this look">${tryOnSpark}${label ? '<span>Try On</span>' : ''}</button>`;
 const pickProductMeta = (image, type = 'EXACT', brand = 'Chérie Lane') => `<div class="pick-product-meta"><img src="${pickAsset(image)}" alt="Matching fashion pick" loading="lazy"><div>${pickTag(type)}<span>${brand}</span><b>$35</b></div></div>`;
 const pickGridCard = (hero, product, type, icon, alt) => `<article class="pick-grid-card"><div class="pick-grid-photo"><img src="${pickAsset(hero)}" alt="${alt}" loading="lazy">${pickTryOn(icon)}</div>${pickProductMeta(product, type)}</article>`;
 const topProduct = image => `<div class="top-pick-product"><img src="${pickAsset(image)}" alt="Matching fashion product" loading="lazy">${pickTag('EXACT')}<span>Fabrique</span><b>$35</b></div>`;
@@ -397,14 +399,6 @@ document.getElementById('styleLookProgress').addEventListener('click', event => 
   scheduleCarousel();
 });
 document.querySelectorAll('.open-upload').forEach(button => button.addEventListener('click', openSheet));
-document.querySelectorAll('.six-look-card').forEach(card => {
-  card.addEventListener('click', openSheet);
-  card.addEventListener('keydown', event => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    openSheet();
-  });
-});
 for (const frame of motionFrames.values()) frame.addEventListener('load', syncMotionFrames);
 window.addEventListener('message', event => {
   if (![...motionFrames.values()].some(frame => frame.contentWindow === event.source)) return;
