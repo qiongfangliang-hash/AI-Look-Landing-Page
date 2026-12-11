@@ -1,0 +1,46 @@
+name: Capture Photo Flow
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  capture:
+    if: contains(github.event.head_commit.message, '[capture photo flow]')
+    runs-on: macos-15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for the published photo flow
+        shell: bash
+        run: |
+          for attempt in {1..36}; do
+            if curl -fsSL "https://qiongfangliang-hash.github.io/AI-Look-Landing-Page/?v=${GITHUB_SHA}" | grep -q 'View Detailed Tips'; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo 'The updated GitHub Pages version was not available in time.' >&2
+          exit 1
+      - name: Install screenshot renderer
+        run: npm install --no-save --no-package-lock playwright-core@1.62.1
+      - name: Capture Photo Tips and Library
+        run: node .github/scripts/capture-photo-flow.cjs
+        env:
+          CHROME_PATH: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+      - name: Upload screenshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: photo-flow-current-hd
+          path: |
+            exports/photo-selection-tips-current-hd.png
+            exports/photo-library-current-hd.png
+      - name: Add screenshots to repository
+        shell: bash
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add exports/photo-selection-tips-current-hd.png exports/photo-library-current-hd.png
+          git commit -m 'Add current photo flow screenshots [skip ci]'
+          git push origin HEAD:main
