@@ -467,7 +467,9 @@ document.addEventListener('keydown', event => {
   if (initialParams.get('capture') === '3' && currentIdea === 5 && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
     event.preventDefault();
     const scroller = document.getElementById('idea4Scroll');
-    scroller.scrollTop += event.key === 'ArrowDown' ? 63 : -63;
+    const requestedStep = Number(initialParams.get('captureStep'));
+    const step = requestedStep >= 4 && requestedStep <= 63 ? requestedStep : 63;
+    scroller.scrollTop += event.key === 'ArrowDown' ? step : -step;
     return;
   }
   if ([1, 2].includes(currentIdea) && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {

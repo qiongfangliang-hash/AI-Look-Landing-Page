@@ -377,6 +377,7 @@ html.media-capture-hd,html.media-capture-hd body{width:780px!important;height:16
 html.media-capture-x3,html.media-capture-x3 body{width:1170px!important;height:2532px!important}
 .media-capture-x3 .prototype-stage{width:1170px!important;height:2532px!important}
 .media-capture-x3 .phone{transform:scale(3)!important;transform-origin:top left!important}
+.media-capture #screen5 .pick-scroll-arrow{animation:none!important}
 
 /* The motion assets use the device's aspect ratio and retain photo proportions. */
 .orbit-video{object-fit:cover}
