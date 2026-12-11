@@ -2,21 +2,30 @@
 .photo-library{position:absolute;inset:0;z-index:50;overflow:hidden;background:#fbf9fb;color:#29272b;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .photo-library[hidden],.photo-library [hidden]{display:none!important}
 .library-page,.camera-page{position:absolute;inset:0}
+.library-page{display:flex;flex-direction:column}
+.library-page>.library-status,.library-page>.library-nav,.library-page>.library-tips-bar{flex:none}
 .library-status,.camera-status{height:45px;padding:17px 22px 0;display:flex;justify-content:space-between;align-items:flex-start;font-size:13px;font-weight:750}
 .library-nav{height:55px;display:grid;grid-template-columns:56px 1fr 56px;align-items:center;background:#fff}
 .library-nav>strong{font-size:17px;font-weight:750;text-align:center}
 .library-nav>strong span{font-size:11px}
 .library-nav button{border:0;background:none;color:#242328}
 .library-nav button:first-child{font-size:35px;font-weight:300;line-height:1;transform:translateY(-2px)}
-.library-nav button:last-child{justify-self:center;width:25px;height:25px;display:grid;place-items:center;border:1.8px solid currentColor;border-radius:50%;font-size:18px;font-weight:650;line-height:1}
-.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-content:start;max-height:calc(100% - 100px);overflow-y:auto}
+.library-nav #libraryCamera{justify-self:center;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;cursor:pointer}
+.library-nav #libraryCamera svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.library-nav #libraryCamera:hover{background:#f6f3f4}
+.library-tips-bar{min-height:76px;padding:9px 18px;box-sizing:border-box;display:flex;align-items:center;gap:11px;background:#fffaf5;border-top:1px solid #f4eee9;border-bottom:1px solid #f0e9e3}
+.library-tips-icon{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:#fff0de;color:#d76539}
+.library-tips-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.library-tips-bar>div{min-width:0;display:flex;flex-direction:column;gap:2px}
+.library-tips-bar>div>span{font-size:12px;font-weight:600;line-height:1.35}
+.library-tips-bar button{align-self:flex-start;border:0;padding:0;background:none;color:#d95a31;font-size:12px;font-weight:750;line-height:1.25;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.library-tips-bar button span{display:inline-block;margin-left:2px;text-decoration:none;font-size:16px;line-height:10px;vertical-align:-1px}
+.library-nav #libraryCamera:focus-visible,.library-tips-bar button:focus-visible{outline:2px solid #ee4d2d;outline-offset:2px}
+.library-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;align-content:start;overflow-y:auto}
 .library-grid button{position:relative;display:block;aspect-ratio:1;border:0;padding:0;overflow:hidden;background:#ece9eb}
 .library-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%}
 .library-photo.is-selected::after{content:"✓";position:absolute;top:6px;right:6px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#ee4d2d;color:#fff;font-size:15px;font-weight:800}
 .library-photo.is-selected{outline:3px solid #ee4d2d;outline-offset:-3px}
-.library-camera{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#f5f2f5!important;color:#58545a}
-.library-camera svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.library-camera span{font-size:12px;font-weight:650}
 .library-use-photo{position:absolute;bottom:32px;left:5%;width:90%;height:47px;border:0;border-radius:10px;background:#ee4d2d;color:#fff;font-size:15px;font-weight:750;box-shadow:0 6px 18px #5e3a3333}
 .library-home,.camera-home{position:absolute;bottom:8px;left:50%;width:105px;height:4px;border-radius:5px;background:#181719;transform:translateX(-50%)}
 

@@ -78,7 +78,7 @@ function showPhotoTips() {
 
 function hidePhotoTips() {
   document.getElementById('photoTips').hidden = true;
-  document.getElementById('libraryHelp').focus({ preventScroll: true });
+  document.getElementById('libraryTipsLink').focus({ preventScroll: true });
 }
 
 function showCamera() {
@@ -89,8 +89,11 @@ function showCamera() {
 }
 
 function showLibrary() {
-  document.getElementById('cameraPage').hidden = true;
+  const cameraPage = document.getElementById('cameraPage');
+  const returningFromCamera = !cameraPage.hidden;
+  cameraPage.hidden = true;
   document.getElementById('libraryPage').hidden = false;
+  if (returningFromCamera) document.getElementById('libraryCamera').focus({ preventScroll: true });
 }
 
 function setPalette(palette) {
@@ -342,7 +345,7 @@ function useSelectedFile(file) {
   image.src = previewUrl;
   image.alt = file.name || 'Uploaded photo';
   button.append(image);
-  document.getElementById('libraryGrid').insertBefore(button, document.getElementById('libraryGrid').children[1]);
+  document.getElementById('libraryGrid').prepend(button);
   button.addEventListener('click', () => selectLibraryPhoto(button));
   selectLibraryPhoto(button);
   showToast('Photo added to Library');
@@ -405,10 +408,10 @@ window.addEventListener('message', event => {
   if (event.data?.type === 'ai-look-open-upload') openSheet();
 });
 document.getElementById('libraryBack').addEventListener('click', () => closeSheet());
-document.getElementById('libraryHelp').addEventListener('click', showPhotoTips);
+document.getElementById('libraryTipsLink').addEventListener('click', showPhotoTips);
 document.getElementById('photoTipsClose').addEventListener('click', hidePhotoTips);
 document.getElementById('photoTipsConfirm').addEventListener('click', hidePhotoTips);
-document.getElementById('galleryCamera').addEventListener('click', showCamera);
+document.getElementById('libraryCamera').addEventListener('click', showCamera);
 document.getElementById('cameraClose').addEventListener('click', showLibrary);
 document.getElementById('cameraLibrary').addEventListener('click', showLibrary);
 document.getElementById('cameraShutter').addEventListener('click', () => document.getElementById('cameraInput').click());

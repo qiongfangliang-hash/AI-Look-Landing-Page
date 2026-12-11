@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="palette.css">
   <link rel="stylesheet" href="idea4.css?v=20261211-arrow">
   <link rel="stylesheet" href="idea6.css?v=20261211-cart-final">
-  <link rel="stylesheet" href="photo-flow.css?v=20261210-1">
+  <link rel="stylesheet" href="photo-flow.css?v=20261211-library-tips-v2">
 </head>
 <body>
   <header class="review-header">
@@ -159,9 +159,9 @@
       <section class="photo-library" id="uploadSheet" role="dialog" aria-modal="true" aria-label="Add Your Photo" tabindex="-1" hidden>
         <div class="library-page" id="libraryPage">
           <div class="library-status"><span>9:41</span><span>▮▮▮ ◕ ▰</span></div>
-          <header class="library-nav"><button id="libraryBack" type="button" aria-label="Back to AI Look">‹</button><strong>All Photos <span aria-hidden="true">⌄</span></strong><button id="libraryHelp" type="button" aria-label="Photo selection tips">?</button></header>
+          <header class="library-nav"><button id="libraryBack" type="button" aria-label="Back to AI Look">‹</button><strong>All Photos <span aria-hidden="true">⌄</span></strong><button id="libraryCamera" type="button" aria-label="Open camera" aria-controls="cameraPage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h3.3l1.5-2h7.4l1.5 2h3.3v11.8a1.2 1.2 0 0 1-1.2 1.2H4.7a1.2 1.2 0 0 1-1.2-1.2z"/><circle cx="12" cy="13.5" r="3.4"/></svg></button></header>
+          <div class="library-tips-bar"><span class="library-tips-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 17h6m-5.2 3h4.4M8.3 14.2a6 6 0 1 1 7.4 0c-.7.6-1.1 1.3-1.2 2.2h-5c-.1-.9-.5-1.6-1.2-2.2Z"/><path d="M12 1.5v1.2M4.7 4.7l.9.9M1.5 12h1.2m16.6-7.3-.9.9M22.5 12h-1.2"/></svg></span><div><span>Choose a clear photo of just you, with your full face visible.</span><button id="libraryTipsLink" type="button" aria-controls="photoTips">View Detailed Tips <span aria-hidden="true">›</span></button></div></div>
           <div class="library-grid" id="libraryGrid" role="group" aria-label="Photos in your library">
-            <button class="library-camera" id="galleryCamera" type="button" aria-label="Open camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7l1.5 2h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg><span>Camera</span></button>
             <button class="library-photo" type="button" aria-label="Select photo 1"><img src="assets/idea6-portrait-white.jpg" alt="Portrait photo"></button>
             <button class="library-photo" type="button" aria-label="Select photo 2"><img src="assets/portrait-escape-1.webp" alt="Portrait photo"></button>
             <button class="library-photo" type="button" aria-label="Select photo 3"><img src="assets/portrait-male-sunlit.webp" alt="Portrait photo"></button>
@@ -212,6 +212,6 @@
 
     <div class="side-note side-note-right" aria-hidden="true"><span>Tap <b>Create My AI Look</b> to inspect the upload guide.</span><span class="side-line"></span></div>
   </main>
-  <script src="app.js?v=20261211-cart-final"></script>
+  <script src="app.js?v=20261211-library-tips"></script>
 </body>
 </html>
