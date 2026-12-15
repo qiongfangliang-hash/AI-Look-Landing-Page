@@ -1,0 +1,23 @@
+/* Keep the three shortlisted concepts visible; the rest live in one disclosure. */
+.review-header .concept-tabs{position:relative;flex-wrap:nowrap;overflow:visible;max-width:none;gap:5px;padding:5px}
+.concept-tab-featured{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:124px;min-height:49px;padding:8px 13px;text-align:left;line-height:1.1}
+.concept-tab-featured small{font-size:9px;font-weight:900;letter-spacing:.12em;opacity:.7}
+.concept-tab-featured span{margin:0;font-size:12px;font-weight:850;letter-spacing:0}
+.concept-more{position:relative;align-self:stretch}
+.concept-more-toggle{display:flex;align-items:center;justify-content:center;gap:7px;height:100%;min-height:49px;padding:9px 13px;border:0;border-radius:999px;background:transparent;color:#52615e;font-size:11px;font-weight:850;white-space:nowrap}
+.concept-more-toggle:hover,.concept-more-toggle[aria-expanded="true"],.concept-more-toggle.has-selection{background:#fff;color:#263536;box-shadow:0 3px 11px #8c6c8528}
+.concept-more-chevron{font-size:17px;line-height:1;transition:transform .18s}
+.concept-more-toggle[aria-expanded="true"] .concept-more-chevron{transform:rotate(180deg)}
+.concept-more-menu{position:absolute;z-index:40;top:calc(100% + 9px);right:0;width:218px;display:flex;flex-direction:column;gap:3px;padding:7px;border:1px solid #dfe2dc;border-radius:17px;background:#fbfaf8;box-shadow:0 16px 35px #34453e2b}
+.concept-more-menu .concept-tab{width:100%;padding:11px 12px;border-radius:10px;text-align:left;font-size:11px}
+.concept-more-menu .concept-tab:hover{background:#edf0eb}
+.concept-more-menu .concept-tab.is-active{background:#fff}
+
+@media(max-width:700px){
+  .review-header .concept-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;width:min(100%,500px);gap:3px;margin:0 auto;padding:4px}
+  .concept-tab-featured{align-items:center;min-width:0;min-height:52px;padding:6px 3px;text-align:center}
+  .concept-tab-featured small{font-size:8px}
+  .concept-tab-featured span{font-size:10px;line-height:1.1;white-space:normal}
+  .concept-more-toggle{min-height:52px;padding:6px 8px;font-size:10px}
+  .concept-more-menu{width:min(218px,calc(100vw - 20px))}
+}

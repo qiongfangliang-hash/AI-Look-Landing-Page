@@ -30,6 +30,9 @@ idea7Intro.querySelector('#idea4Upload').remove();
 document.getElementById('idea7Scroll').prepend(idea7Intro);
 
 const tabs = [...document.querySelectorAll('.concept-tab')];
+const moreToggle = document.getElementById('conceptMoreToggle');
+const moreMenu = document.getElementById('conceptMoreMenu');
+const moreLabel = document.getElementById('conceptMoreLabel');
 const paletteButtons = [...document.querySelectorAll('.palette-choice')];
 const screens = [1, 2, 3, 4, 5, 6, 7].map(i => document.getElementById(`screen${i}`));
 const motionFrames = new Map([[3, document.getElementById('motionFrame3')], [4, document.getElementById('motionFrame4')]]);
@@ -118,6 +121,11 @@ function setPalette(palette) {
   syncPreviewUrl();
 }
 
+function setMoreOpen(open) {
+  moreMenu.hidden = !open;
+  moreToggle.setAttribute('aria-expanded', String(open));
+}
+
 function setIdea(idea) {
   const next = Number(idea);
   if (![1, 2, 3, 4, 5, 6, 7].includes(next)) return;
@@ -129,6 +137,10 @@ function setIdea(idea) {
     if (active) tab.setAttribute('aria-current', 'page');
     else tab.removeAttribute('aria-current');
   });
+  const isOther = [2, 3, 4, 5].includes(next);
+  moreToggle.classList.toggle('has-selection', isOther);
+  moreLabel.textContent = 'More options';
+  moreToggle.setAttribute('aria-label', isOther ? `More options, selected ${notes[next][0]}` : 'More options');
   screens.forEach((screen, i) => { screen.hidden = i + 1 !== next; });
   document.getElementById('sideTitle').textContent = notes[next][0];
   document.getElementById('sideDescription').textContent = notes[next][1];
@@ -378,7 +390,11 @@ function selectLibraryPhoto(button) {
 }
 
 renderIdea4Feed();
-tabs.forEach(tab => tab.addEventListener('click', () => setIdea(tab.dataset.idea)));
+tabs.forEach(tab => tab.addEventListener('click', () => { setIdea(tab.dataset.idea); setMoreOpen(false); }));
+moreToggle.addEventListener('click', () => setMoreOpen(moreMenu.hidden));
+document.addEventListener('click', event => {
+  if (!moreMenu.hidden && !event.target.closest('.concept-more')) setMoreOpen(false);
+});
 paletteButtons.forEach(button => button.addEventListener('click', () => setPalette(button.dataset.palette)));
 document.getElementById('galleryPrevStyle').addEventListener('click', () => changeGalleryTheme(-1));
 document.getElementById('galleryNextStyle').addEventListener('click', () => changeGalleryTheme(1));
@@ -480,6 +496,7 @@ styleScreen.addEventListener('pointerup', event => {
 styleScreen.addEventListener('pointercancel', () => { stylePointerStartX = null; });
 
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !moreMenu.hidden) { setMoreOpen(false); moreToggle.focus(); return; }
   if (event.key === 'Escape' && !document.getElementById('photoTips').hidden) { hidePhotoTips(); return; }
   if (event.key === 'Escape' && !document.getElementById('cameraPage').hidden) { showLibrary(); return; }
   if (event.key === 'Escape') { closeSheet(); return; }

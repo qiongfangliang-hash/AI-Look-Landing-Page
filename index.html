@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="palette.css">
   <link rel="stylesheet" href="idea4.css?v=20261211-arrow">
   <link rel="stylesheet" href="idea6.css?v=20261211-cart-final">
-  <link rel="stylesheet" href="idea7.css?v=20261215-fixed-cta">
+  <link rel="stylesheet" href="idea7.css?v=20261215-long-fade">
   <link rel="stylesheet" href="photo-flow.css?v=20261211-library-tips-v2">
+  <link rel="stylesheet" href="concept-nav.css?v=20261215-featured-options">
 </head>
 <body>
   <header class="review-header">
@@ -26,14 +27,19 @@
       <button class="palette-choice" type="button" data-palette="summer-blue" aria-pressed="false"><span class="palette-swatch"></span>Summer Blue</button>
       <button class="palette-choice" type="button" data-palette="teal-cream" aria-pressed="false"><span class="palette-swatch"></span>Teal Cream</button>
     </div>
-    <nav class="concept-tabs" aria-label="Choose a concept">
-      <button class="concept-tab is-active" type="button" data-idea="1" aria-current="page">01 <span>Theme Gallery</span></button>
-      <button class="concept-tab" type="button" data-idea="2">02 <span>Style Switch</span></button>
-      <button class="concept-tab" type="button" data-idea="3">03 <span>Layer by Layer</span></button>
-      <button class="concept-tab" type="button" data-idea="4">04 <span>Style Equation</span></button>
-      <button class="concept-tab" type="button" data-idea="5">05 <span>Style Feed</span></button>
-      <button class="concept-tab" type="button" data-idea="6">06 <span>Look Discovery</span></button>
-      <button class="concept-tab" type="button" data-idea="7">07 <span>Fixed Style Feed</span></button>
+    <nav class="concept-tabs" aria-label="Choose an AI Look option">
+      <button class="concept-tab concept-tab-featured is-active" type="button" data-idea="1" aria-current="page"><small>OPTION 1</small><span>Theme Gallery</span></button>
+      <button class="concept-tab concept-tab-featured" type="button" data-idea="6"><small>OPTION 2</small><span>Look Discovery</span></button>
+      <button class="concept-tab concept-tab-featured" type="button" data-idea="7"><small>OPTION 3</small><span>Fixed Style Feed</span></button>
+      <div class="concept-more">
+        <button class="concept-more-toggle" id="conceptMoreToggle" type="button" aria-expanded="false" aria-controls="conceptMoreMenu"><span id="conceptMoreLabel">More options</span><span class="concept-more-chevron" aria-hidden="true">⌄</span></button>
+        <div class="concept-more-menu" id="conceptMoreMenu" hidden>
+          <button class="concept-tab" type="button" data-idea="2">Style Switch</button>
+          <button class="concept-tab" type="button" data-idea="3">Layer by Layer</button>
+          <button class="concept-tab" type="button" data-idea="4">Style Equation</button>
+          <button class="concept-tab" type="button" data-idea="5">Style Feed</button>
+        </div>
+      </div>
     </nav>
   </header>
 
@@ -229,6 +235,6 @@
 
     <div class="side-note side-note-right" aria-hidden="true"><span>Tap <b>Create My AI Look</b> to inspect the upload guide.</span><span class="side-line"></span></div>
   </main>
-  <script src="app.js?v=20261215-idea7"></script>
+  <script src="app.js?v=20261215-featured-options"></script>
 </body>
 </html>

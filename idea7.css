@@ -1,13 +1,15 @@
 /* Idea 7 keeps Idea 5's story and feed, while its single CTA stays in the phone viewport. */
+.idea-seven{--idea-seven-cta-surface:color-mix(in srgb,var(--feed-surface) 38%,white)}
 .idea-seven .idea-seven-intro{height:166cqw}
 .idea-seven-scroll{padding-bottom:110px;scroll-padding-bottom:110px}
-.idea-seven-fixed-cta{position:absolute;z-index:25;left:7%;right:7%;bottom:36px;height:14cqw;max-height:56px;pointer-events:none}
+.idea-seven-fixed-cta{position:absolute;z-index:25;left:7%;right:7%;bottom:48px;height:14cqw;max-height:56px;pointer-events:none}
+.idea-seven-fixed-cta::before{content:"";position:absolute;left:-8.14%;right:-8.14%;top:-128px;bottom:-48px;pointer-events:none;background:linear-gradient(180deg,transparent 0%,transparent 12%,color-mix(in srgb,var(--idea-seven-cta-surface) 14%,transparent) 25%,color-mix(in srgb,var(--idea-seven-cta-surface) 42%,transparent) 38%,color-mix(in srgb,var(--idea-seven-cta-surface) 78%,transparent) 49%,var(--idea-seven-cta-surface) 56%,var(--idea-seven-cta-surface) 100%)}
 .idea-seven-fixed-cta>.idea-four-cta{position:relative;display:flex;width:100%;height:100%;pointer-events:auto}
 .media-capture #screen7 .pick-scroll-arrow{animation:none!important}
 
 @container(max-width:350px){
   .idea-seven .idea-seven-intro{height:174cqw}
-  .idea-seven-fixed-cta{bottom:29px}
+  .idea-seven-fixed-cta{bottom:40px}
 }
 
 @media (min-width:781px) and (max-width:1700px){
