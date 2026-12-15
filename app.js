@@ -18,11 +18,20 @@ const notes = {
   4: ['Style Equation', 'Swipe between female and male samples, or watch them alternate automatically.'],
   5: ['Style Feed', 'See how your photo becomes a shoppable look, then scroll to explore more styles.'],
   6: ['Look Discovery', 'See how your photo becomes a look, with matching fashion picks below.'],
+  7: ['Fixed Style Feed', 'The same three-step story and look feed, with the create button always in reach.'],
 };
+
+const idea7Button = document.getElementById('idea4Upload').cloneNode(true);
+idea7Button.removeAttribute('id');
+document.getElementById('idea7FixedCta').append(idea7Button);
+const idea7Intro = document.querySelector('#screen5 .idea-four-intro').cloneNode(true);
+idea7Intro.classList.add('idea-seven-intro');
+idea7Intro.querySelector('#idea4Upload').remove();
+document.getElementById('idea7Scroll').prepend(idea7Intro);
 
 const tabs = [...document.querySelectorAll('.concept-tab')];
 const paletteButtons = [...document.querySelectorAll('.palette-choice')];
-const screens = [1, 2, 3, 4, 5, 6].map(i => document.getElementById(`screen${i}`));
+const screens = [1, 2, 3, 4, 5, 6, 7].map(i => document.getElementById(`screen${i}`));
 const motionFrames = new Map([[3, document.getElementById('motionFrame3')], [4, document.getElementById('motionFrame4')]]);
 const initialParams = new URLSearchParams(window.location.search);
 document.documentElement.classList.toggle('media-capture', ['1', '2', '3'].includes(initialParams.get('capture')));
@@ -55,7 +64,7 @@ function syncMotionFrames() {
 
 function scheduleCarousel() {
   clearTimeout(carouselTimer);
-  if (stillPreview || currentIdea === 3 || currentIdea === 4 || currentIdea === 6 || document.hidden || !document.getElementById('uploadSheet').hidden) return;
+  if (stillPreview || [3, 4, 6, 7].includes(currentIdea) || document.hidden || !document.getElementById('uploadSheet').hidden) return;
   carouselTimer = setTimeout(() => {
     if (currentIdea === 1) advanceGalleryLook(1);
     if (currentIdea === 2) advanceStyleLook(1);
@@ -111,7 +120,7 @@ function setPalette(palette) {
 
 function setIdea(idea) {
   const next = Number(idea);
-  if (![1, 2, 3, 4, 5, 6].includes(next)) return;
+  if (![1, 2, 3, 4, 5, 6, 7].includes(next)) return;
   closeSheet(false);
   currentIdea = next;
   tabs.forEach(tab => {
@@ -259,6 +268,12 @@ function renderIdea4Feed() {
         ${pickGridCard('recommend-08.png','recommend-09.png','SIMILAR','recommend-01.svg','Curated style recommendation four')}
       </div>
     </section>`;
+  const idea7Feed = document.getElementById('idea7Feed');
+  idea7Feed.innerHTML = document.getElementById('idea4Feed').innerHTML;
+  idea7Feed.querySelectorAll('[id]').forEach(element => { element.id += '7'; });
+  idea7Feed.querySelectorAll('[aria-labelledby]').forEach(element => {
+    element.setAttribute('aria-labelledby', element.getAttribute('aria-labelledby').split(' ').map(id => `${id}7`).join(' '));
+  });
 }
 
 function updateIdea4Floating() {
@@ -375,17 +390,19 @@ document.getElementById('lookThumbs').addEventListener('click', event => {
   scheduleCarousel();
 });
 document.getElementById('idea4Scroll').addEventListener('scroll', updateIdea4Floating, { passive: true });
-document.getElementById('saltViewAll').addEventListener('click', () => {
-  const scroller = document.getElementById('saltScroller');
-  scroller.scrollTo({ left: scroller.scrollWidth, behavior: 'smooth' });
-});
-document.getElementById('idea4Feed').addEventListener('click', event => {
-  const heart = event.target.closest('.pick-heart');
-  if (!heart) return;
-  const saved = heart.getAttribute('aria-pressed') !== 'true';
-  heart.setAttribute('aria-pressed', String(saved));
-  heart.setAttribute('aria-label', saved ? 'Remove saved look' : 'Save this look');
-});
+for (const suffix of ['', '7']) {
+  document.getElementById(`saltViewAll${suffix}`).addEventListener('click', () => {
+    const scroller = document.getElementById(`saltScroller${suffix}`);
+    scroller.scrollTo({ left: scroller.scrollWidth, behavior: 'smooth' });
+  });
+  document.getElementById(`idea${suffix ? '7' : '4'}Feed`).addEventListener('click', event => {
+    const heart = event.target.closest('.pick-heart');
+    if (!heart) return;
+    const saved = heart.getAttribute('aria-pressed') !== 'true';
+    heart.setAttribute('aria-pressed', String(saved));
+    heart.setAttribute('aria-label', saved ? 'Remove saved look' : 'Save this look');
+  });
+}
 document.getElementById('styleChips').addEventListener('click', event => {
   const button = event.target.closest('[data-style]');
   if (!button) return;
