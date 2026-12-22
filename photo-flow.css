@@ -31,7 +31,7 @@
 
 .photo-tips-overlay{position:absolute;inset:0;z-index:5}
 .photo-tips-dim{position:absolute;inset:0;background:#211d2282;backdrop-filter:blur(2px)}
-.photo-tips-panel{position:absolute;bottom:0;left:0;right:0;height:75%;min-height:570px;display:flex;flex-direction:column;overflow:hidden;border-radius:17px 17px 0 0;background:#fff;color:#28262a;box-shadow:0 -9px 30px #211b2638}
+.photo-tips-panel{position:absolute;bottom:0;left:0;right:0;height:calc(75% + 44px);min-height:614px;display:flex;flex-direction:column;overflow:hidden;border-radius:17px 17px 0 0;background:#fff;color:#28262a;box-shadow:0 -9px 30px #211b2638}
 .photo-tips-header{position:relative;flex:0 0 56px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e9e7e8}
 .photo-tips-header h2{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em}
 .photo-tips-header button{position:absolute;right:12px;top:5px;width:46px;height:46px;border:0;background:transparent;color:#1b1b1d;font-size:31px;font-weight:300;line-height:1}
@@ -47,6 +47,8 @@
 .tips-bad img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;background:#eee}
 .tips-bad span{display:block;margin-top:4px;color:#666168;font-size:10px;line-height:1.15;white-space:nowrap}
 .photo-tips-confirm{flex:0 0 45px;margin:8px 14px 26px;border:0;border-radius:6px;background:#ee4d2d;color:#fff;font-size:15px;font-weight:750}
+.photo-tips-legal{flex:0 0 44px;margin:0;padding:7px 22px 9px;color:#9b979e;font-size:10px;font-weight:400;line-height:14px;text-align:center}
+.photo-tips-legal-link{color:#397ab7}
 .photo-tips-panel>.library-home{bottom:8px}
 
 .camera-page{background:#c8a798 url('assets/camera-interior.png') center/cover no-repeat;color:#fff}
@@ -61,4 +63,4 @@
 .camera-library-link{bottom:53px;right:18px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
 .camera-library-link img{width:41px;height:41px;border:2px solid #fff;border-radius:5px;object-fit:cover}
 .camera-home{background:#fff}
-@container(max-width:350px){.photo-tips-panel{min-height:530px}.tips-good img{flex-basis:95px;width:95px;height:95px}.tips-bad{gap:8px 15px}.tips-bad span{font-size:9px}}
+@container(max-width:350px){.photo-tips-panel{min-height:574px}.tips-good img{flex-basis:95px;width:95px;height:95px}.tips-bad{gap:8px 15px}.tips-bad span{font-size:9px}}

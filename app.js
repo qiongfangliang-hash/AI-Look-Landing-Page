@@ -12,7 +12,7 @@ const styleThemes = [
   { chip: 'STREET', label: 'Street Fashion', looks: galleryThemes[2].looks },
 ];
 const notes = {
-  1: ['Theme Gallery', 'Swipe sideways to switch styles, then tap one of the four cards below the selected style.'],
+  1: ['Theme Gallery', 'Swipe through looks and the YOU card. Choose a style below; the next style starts automatically.'],
   2: ['Style Switch', 'Each style rotates through three looks. Tap a style or swipe to browse.'],
   3: ['Layer by Layer', 'Your photo and each fashion pick come together piece by piece. Tap the look to replay.'],
   4: ['Style Equation', 'Swipe between female and male samples, or watch them alternate automatically.'],
@@ -48,9 +48,6 @@ let galleryThemeIndex = 0;
 let galleryLookIndex = 0;
 let styleIndex = 0;
 let styleLookIndex = 0;
-let wheelLockedUntil = 0;
-let pointerStartY = null;
-let pointerStartX = null;
 let stylePointerStartX = null;
 let previousFocus = null;
 let previewUrl = null;
@@ -146,6 +143,7 @@ function setIdea(idea) {
   document.getElementById('sideDescription').textContent = notes[next][1];
   syncMotionFrames();
   if (next === 5) requestAnimationFrame(updateIdea4Floating);
+  if (next === 1) requestAnimationFrame(() => scrollGalleryTo(galleryPhysicalIndex, 'instant'));
   scheduleCarousel();
   syncPreviewUrl();
 }
@@ -156,12 +154,6 @@ function animateImage(image, src, alt, className) {
   image.classList.remove(className);
   void image.offsetWidth;
   image.classList.add(className);
-}
-
-function animateGalleryCard(frame) {
-  frame.classList.remove('is-changing');
-  void frame.offsetWidth;
-  frame.classList.add('is-changing');
 }
 
 const productSets = {
@@ -186,49 +178,101 @@ function matchingProducts(photo) {
   return productSets[photo].map((name, i) => `<img class="${name.endsWith('-v2') || name.startsWith('product-male-') ? 'seamless-product' : ''}" src="${asset(name)}" alt="Matching ${labels[i].toLowerCase()} product">`).join('');
 }
 
-function updateStyleCarousel(prefix, activeIndex) {
-  const previous = galleryThemes[(activeIndex - 1 + galleryThemes.length) % galleryThemes.length];
-  const next = galleryThemes[(activeIndex + 1) % galleryThemes.length];
-  document.getElementById(`${prefix}StyleName`).textContent = galleryThemes[activeIndex].name;
-  document.getElementById(`${prefix}PrevPreview`).src = asset(previous.looks[0]);
-  document.getElementById(`${prefix}NextPreview`).src = asset(next.looks[0]);
-  document.getElementById(`${prefix}PrevStyle`).setAttribute('aria-label', `Switch to ${previous.name}`);
-  document.getElementById(`${prefix}NextStyle`).setAttribute('aria-label', `Switch to ${next.name}`);
+// One continuous look rail: each style has three looks followed by its YOU card.
+// A clone at either end lets the rail loop without travelling backwards through it.
+const galleryRail = document.getElementById('galleryCarousel');
+const galleryLooks = galleryThemes.flatMap((theme, themeIndex) =>
+  [...theme.looks, null].map((look, lookIndex) => ({ theme, themeIndex, look, lookIndex }))
+);
+const galleryRailLooks = [galleryLooks.at(-1), ...galleryLooks, galleryLooks[0]];
+let galleryPhysicalIndex = 1;
+let gallerySettleTimer = null;
+let galleryPointer = null;
+let gallerySuppressClick = false;
+let galleryCards = [];
+
+function initGallery() {
+  galleryRail.innerHTML = galleryRailLooks.map(({ theme, look, lookIndex }, physicalIndex) => {
+    const invite = look === null;
+    return `<article class="gallery-frame gallery-slide ${invite ? 'is-invite' : ''}" data-gallery-slide="${physicalIndex}" role="group" aria-roledescription="slide" aria-label="${theme.name}, ${invite ? 'YOU' : 'look ' + (lookIndex + 1)}, ${lookIndex + 1} of 4">
+      <img src="${asset(look || theme.looks[0])}" alt="${invite ? '' : theme.name + ' look ' + (lookIndex + 1)}" draggable="false">
+      ${invite ? `<div class="gallery-invite"><span class="gallery-you-word">YOU</span><strong>Make this look yours.</strong><button class="invite-cta open-upload" type="button">Upload Photo <span aria-hidden="true">↗</span></button></div>` : `<div class="gallery-inputs" aria-label="Your photo plus our fashion picks">
+        <div class="input-stack"><img class="gallery-source" src="${asset(sourcePortrait(look))}" alt="Source portrait" draggable="false"><span class="input-label">YOUR PHOTO</span></div>
+        <span class="input-plus" aria-hidden="true">+</span>
+        <div class="input-stack"><div class="gallery-products" aria-label="Matching fashion products">${matchingProducts(look)}</div><span class="input-label">OUR FASHION PICKS</span></div>
+      </div>`}
+    </article>`;
+  }).join('');
+  galleryCards = [...galleryRail.children];
+  document.getElementById('lookThumbs').innerHTML = galleryThemes.map((theme, index) =>
+    `<button type="button" data-gallery-theme="${index}" aria-label="Show Style${index + 1}: ${theme.name}" aria-pressed="false"><img src="${asset(theme.looks[0])}" alt="" draggable="false"><span>Style${index + 1}</span></button>`
+  ).join('') + `<button class="more-styles open-upload" type="button" aria-label="Upload your photo to explore more styles"><span class="more-styles-tile" aria-hidden="true"><svg viewBox="0 0 32 12"><circle cx="6" cy="6" r="2.7"/><circle cx="16" cy="6" r="2.7"/><circle cx="26" cy="6" r="2.7"/></svg><span class="more-styles-hint">With your photo</span></span><span>More styles</span></button>`;
+  renderGallery();
+  new ResizeObserver(() => {
+    if (currentIdea === 1 && galleryRail.clientWidth && !galleryPointer) scrollGalleryTo(galleryPhysicalIndex, 'instant');
+  }).observe(galleryRail);
 }
 
 function renderGallery() {
   const theme = galleryThemes[galleryThemeIndex];
-  const isInvite = galleryLookIndex === theme.looks.length;
-  const imageName = theme.looks[isInvite ? 0 : galleryLookIndex];
-  const hero = document.getElementById('galleryHero');
-  hero.src = asset(imageName);
-  hero.alt = `${theme.name} look ${isInvite ? 1 : galleryLookIndex + 1}`;
-  updateStyleCarousel('gallery', galleryThemeIndex);
-  document.getElementById('themeName').textContent = isInvite ? `YOUR ${theme.name} LOOK` : `${theme.name} 0${galleryLookIndex + 1}/0${theme.looks.length}`;
-  document.getElementById('galleryInvite').hidden = !isInvite;
-  document.getElementById('galleryInputs').hidden = isInvite;
-  document.getElementById('galleryFrame')?.classList.toggle('is-invite', isInvite);
-  document.getElementById('gallerySource').src = asset(sourcePortrait(imageName));
-  document.getElementById('galleryProducts').innerHTML = matchingProducts(imageName);
-  document.getElementById('lookThumbs').setAttribute('aria-label', `${theme.name} looks`);
-  document.getElementById('lookThumbs').innerHTML = theme.looks.map((look, index) =>
-    `<button type="button" class="${index === galleryLookIndex ? 'is-active' : ''}" data-look="${index}" aria-label="Show ${theme.name} look ${index + 1} of ${theme.looks.length}" aria-pressed="${index === galleryLookIndex}"><img src="${asset(look)}" alt=""><small>0${index + 1}</small></button>`
-  ).join('') + `<button type="button" class="invite-thumb ${isInvite ? 'is-active' : ''}" data-look="${theme.looks.length}" aria-label="Try this look on yourself" aria-pressed="${isInvite}"><span>YOU</span><small>↗</small></button>`;
-  animateGalleryCard(document.getElementById('galleryFrame'));
+  document.getElementById('galleryStyleName').textContent = theme.name;
+  document.getElementById('galleryLookCount').textContent = `${String(galleryLookIndex + 1).padStart(2, '0')} / ${String(theme.looks.length + 1).padStart(2, '0')}`;
+  galleryCards.forEach((card, index) => {
+    const active = index === galleryPhysicalIndex;
+    card.classList.toggle('is-active', active);
+    card.setAttribute('aria-hidden', String(!active));
+    const button = card.querySelector('button');
+    if (button) { button.tabIndex = active ? 0 : -1; button.disabled = !active; }
+  });
+  document.querySelectorAll('[data-gallery-theme]').forEach(button => {
+    const active = Number(button.dataset.galleryTheme) === galleryThemeIndex;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
 }
 
-function changeGalleryTheme(delta) {
-  galleryThemeIndex = (galleryThemeIndex + delta + galleryThemes.length) % galleryThemes.length;
-  galleryLookIndex = 0;
+function selectGalleryPosition(index) {
+  galleryPhysicalIndex = index;
+  const selected = galleryRailLooks[index];
+  galleryThemeIndex = selected.themeIndex;
+  galleryLookIndex = selected.lookIndex;
   renderGallery();
+}
+
+function gallerySlideLeft(index) {
+  const card = galleryCards[index];
+  return card.offsetLeft - (galleryRail.clientWidth - card.offsetWidth) / 2;
+}
+
+function scrollGalleryTo(index, behavior = 'smooth') {
+  clearTimeout(carouselTimer);
+  if (behavior === 'instant' || !galleryRail.clientWidth) selectGalleryPosition(index);
+  if (!galleryRail.clientWidth) return;
+  galleryRail.scrollTo({ left: gallerySlideLeft(index), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : behavior });
+  clearTimeout(gallerySettleTimer);
+  gallerySettleTimer = setTimeout(settleGallery, behavior === 'instant' ? 50 : 160);
+}
+
+function nearestGallerySlide() {
+  return galleryCards.reduce((nearest, _, index) =>
+    Math.abs(gallerySlideLeft(index) - galleryRail.scrollLeft) < Math.abs(gallerySlideLeft(nearest) - galleryRail.scrollLeft) ? index : nearest, 0);
+}
+
+function settleGallery() {
+  if (galleryPointer || currentIdea !== 1 || !galleryRail.clientWidth) return;
+  let index = nearestGallerySlide();
+  if (index === 0 || index === galleryCards.length - 1) {
+    index = index === 0 ? galleryLooks.length : 1;
+    galleryRail.scrollTo({ left: gallerySlideLeft(index), behavior: 'instant' });
+  }
+  selectGalleryPosition(index);
   scheduleCarousel();
 }
 
 function advanceGalleryLook(delta) {
-  const count = galleryThemes[galleryThemeIndex].looks.length + 1;
-  galleryLookIndex = (galleryLookIndex + delta + count) % count;
-  renderGallery();
-  scheduleCarousel();
+  // The first and last clone make the final YOU → first look transition seamless.
+  const current = galleryPhysicalIndex === 0 ? galleryLooks.length : galleryPhysicalIndex === galleryCards.length - 1 ? 1 : galleryPhysicalIndex;
+  scrollGalleryTo(current + delta);
 }
 
 const pickTag = type => `<span class="pick-tag ${type === 'SIMILAR' ? 'is-similar' : ''}">${type}</span>`;
@@ -389,6 +433,7 @@ function selectLibraryPhoto(button) {
   document.getElementById('libraryUsePhoto').hidden = false;
 }
 
+initGallery();
 renderIdea4Feed();
 tabs.forEach(tab => tab.addEventListener('click', () => { setIdea(tab.dataset.idea); setMoreOpen(false); }));
 moreToggle.addEventListener('click', () => setMoreOpen(moreMenu.hidden));
@@ -396,14 +441,12 @@ document.addEventListener('click', event => {
   if (!moreMenu.hidden && !event.target.closest('.concept-more')) setMoreOpen(false);
 });
 paletteButtons.forEach(button => button.addEventListener('click', () => setPalette(button.dataset.palette)));
-document.getElementById('galleryPrevStyle').addEventListener('click', () => changeGalleryTheme(-1));
-document.getElementById('galleryNextStyle').addEventListener('click', () => changeGalleryTheme(1));
 document.getElementById('lookThumbs').addEventListener('click', event => {
-  const button = event.target.closest('[data-look]');
+  const button = event.target.closest('[data-gallery-theme]');
   if (!button) return;
-  galleryLookIndex = Number(button.dataset.look);
-  renderGallery();
-  scheduleCarousel();
+  const themeIndex = Number(button.dataset.galleryTheme);
+  const firstLookIndex = galleryLooks.findIndex(look => look.themeIndex === themeIndex);
+  scrollGalleryTo(firstLookIndex + 1, 'instant');
 });
 document.getElementById('idea4Scroll').addEventListener('scroll', updateIdea4Floating, { passive: true });
 for (const suffix of ['', '7']) {
@@ -464,26 +507,53 @@ document.getElementById('libraryUsePhoto').addEventListener('click', () => {
 document.getElementById('photoInput').addEventListener('change', event => useSelectedFile(event.target.files?.[0]));
 document.getElementById('cameraInput').addEventListener('change', event => useSelectedFile(event.target.files?.[0]));
 
-const galleryScreen = document.getElementById('screen1');
-galleryScreen.addEventListener('pointerdown', event => { pointerStartY = event.clientY; pointerStartX = event.clientX; });
-galleryScreen.addEventListener('pointerup', event => {
-  if (pointerStartY === null || !document.getElementById('uploadSheet').hidden) return;
-  const deltaY = event.clientY - pointerStartY;
-  const deltaX = event.clientX - pointerStartX;
-  pointerStartY = null;
-  pointerStartX = null;
-  if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY)) changeGalleryTheme(deltaX < 0 ? 1 : -1);
+galleryRail.addEventListener('scroll', () => {
+  clearTimeout(carouselTimer);
+  const index = nearestGallerySlide();
+  if (index !== galleryPhysicalIndex) selectGalleryPosition(index);
+  clearTimeout(gallerySettleTimer);
+  gallerySettleTimer = setTimeout(settleGallery, 150);
+}, { passive: true });
+galleryRail.addEventListener('scrollend', settleGallery);
+galleryRail.addEventListener('dragstart', event => event.preventDefault());
+galleryRail.addEventListener('pointerdown', event => {
+  clearTimeout(carouselTimer);
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  galleryPointer = { id: event.pointerId, x: event.clientX, left: galleryRail.scrollLeft, index: nearestGallerySlide(), moved: false };
 });
-galleryScreen.addEventListener('pointercancel', () => { pointerStartY = null; pointerStartX = null; });
-
-galleryScreen.addEventListener('wheel', event => {
-  if (!document.getElementById('uploadSheet').hidden) return;
-  const now = Date.now();
-  if (Math.abs(event.deltaX) < 8 || now < wheelLockedUntil) return;
-  event.preventDefault();
-  wheelLockedUntil = now + 650;
-  changeGalleryTheme(event.deltaX > 0 ? 1 : -1);
-}, { passive: false });
+galleryRail.addEventListener('pointermove', event => {
+  if (!galleryPointer || event.pointerId !== galleryPointer.id) return;
+  const delta = event.clientX - galleryPointer.x;
+  if (!galleryPointer.moved && Math.abs(delta) < 5) return;
+  galleryPointer.moved = true;
+  galleryRail.classList.add('is-dragging');
+  galleryRail.setPointerCapture(event.pointerId);
+  galleryRail.scrollLeft = galleryPointer.left - delta;
+});
+function finishGalleryDrag(event) {
+  if (!galleryPointer) { gallerySettleTimer = setTimeout(settleGallery, 150); return; }
+  const pointer = galleryPointer;
+  galleryPointer = null;
+  galleryRail.classList.remove('is-dragging');
+  if (galleryRail.hasPointerCapture(pointer.id)) galleryRail.releasePointerCapture(pointer.id);
+  gallerySuppressClick = pointer.moved;
+  if (pointer.moved) {
+    const delta = event.clientX - pointer.x;
+    let index = nearestGallerySlide();
+    if (index === pointer.index && Math.abs(delta) > 35) index += delta < 0 ? 1 : -1;
+    scrollGalleryTo(Math.max(0, Math.min(galleryCards.length - 1, index)));
+  } else scheduleCarousel();
+}
+galleryRail.addEventListener('pointerup', finishGalleryDrag);
+galleryRail.addEventListener('pointercancel', finishGalleryDrag);
+galleryRail.addEventListener('click', event => {
+  if (gallerySuppressClick) { event.preventDefault(); event.stopImmediatePropagation(); gallerySuppressClick = false; return; }
+  const card = event.target.closest('[data-gallery-slide]');
+  if (card && Number(card.dataset.gallerySlide) !== galleryPhysicalIndex) {
+    event.preventDefault(); event.stopImmediatePropagation();
+    scrollGalleryTo(Number(card.dataset.gallerySlide));
+  }
+}, true);
 
 const styleScreen = document.getElementById('screen2');
 styleScreen.addEventListener('pointerdown', event => { stylePointerStartX = event.clientX; });
@@ -511,7 +581,7 @@ document.addEventListener('keydown', event => {
   }
   if ([1, 2].includes(currentIdea) && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
     event.preventDefault();
-    if (currentIdea === 1) changeGalleryTheme(event.key === 'ArrowRight' ? 1 : -1);
+    if (currentIdea === 1) advanceGalleryLook(event.key === 'ArrowRight' ? 1 : -1);
     else advanceStyleLook(event.key === 'ArrowRight' ? 1 : -1);
   }
 });

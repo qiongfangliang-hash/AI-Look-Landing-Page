@@ -11,8 +11,9 @@
   <link rel="stylesheet" href="idea4.css?v=20261211-arrow">
   <link rel="stylesheet" href="idea6.css?v=20261211-cart-final">
   <link rel="stylesheet" href="idea7.css?v=20261215-long-fade">
-  <link rel="stylesheet" href="photo-flow.css?v=20261211-library-tips-v2">
+  <link rel="stylesheet" href="photo-flow.css?v=photo-tips-legal">
   <link rel="stylesheet" href="concept-nav.css?v=20261215-featured-options">
+  <link rel="stylesheet" href="option1-carousel.css?v=overlapping-look-cards">
 </head>
 <body>
   <header class="review-header">
@@ -43,26 +44,16 @@
   </header>
 
   <main class="prototype-stage">
-    <div class="side-note side-note-left" aria-hidden="true"><span class="side-line"></span><b id="sideTitle">Theme Gallery</b><span id="sideDescription">Browse the model looks and tap the fourth card to try a style on yourself.</span></div>
+    <div class="side-note side-note-left" aria-hidden="true"><span class="side-line"></span><b id="sideTitle">Theme Gallery</b><span id="sideDescription">Swipe through looks and the YOU card. Choose a style below; the next style starts automatically.</span></div>
 
     <div class="phone" id="phone" data-palette="original" aria-label="AI Look phone prototype">
       <section class="screen idea-one" id="screen1" aria-label="Theme Gallery concept">
         <div class="phone-status"><span>9:41</span><span class="status-icons">▮▮▮ ◕ ▰</span></div>
         <div class="idea-one-top"><span class="back-glyph">‹</span><span class="idea-one-brand">AI LOOK / STYLE STUDIO</span></div>
         <div class="idea-one-title" aria-label="See Your Styles in AI Look"><span>See Your <em class="title-styles">Styles</em><br><em>in AI Look</em></span></div>
-        <div class="style-carousel-name"><strong id="galleryStyleName">SUNLIT STYLE</strong></div>
-        <button id="galleryPrevStyle" class="style-preview is-prev" type="button" aria-label="Switch to Street Fashion"><img id="galleryPrevPreview" src="assets/male-street.webp" alt=""></button>
-        <div class="gallery-frame" id="galleryFrame">
-          <img id="galleryHero" src="assets/escape-1.webp" alt="Sunlit Style look">
-          <div class="gallery-inputs" id="galleryInputs" aria-label="Your photo plus our fashion picks">
-            <div class="input-stack"><img id="gallerySource" class="gallery-source" src="assets/portrait-escape-1.webp" alt="Source portrait"><span class="input-label">YOUR PHOTO</span></div>
-            <span class="input-plus" aria-hidden="true">+</span>
-            <div class="input-stack"><div class="gallery-products" id="galleryProducts" aria-label="Matching fashion products"></div><span class="input-label">OUR FASHION PICKS</span></div>
-          </div>
-          <div id="galleryInvite" class="gallery-invite" hidden><strong>Make this look yours.</strong><button class="invite-cta open-upload" type="button">Upload Photo <span aria-hidden="true">↗</span></button></div>
-        </div>
-        <button id="galleryNextStyle" class="style-preview is-next" type="button" aria-label="Switch to City Chic"><img id="galleryNextPreview" src="assets/city-chic.webp" alt=""></button>
-        <div class="looks-row"><div class="looks-row-header"><span id="themeName">SUNLIT STYLE 01/03</span></div><div id="lookThumbs" class="look-thumbs" aria-label="Looks in the selected style"></div></div>
+        <div class="style-carousel-name"><strong id="galleryStyleName">SUNLIT STYLE</strong><span class="gallery-look-count" id="galleryLookCount">01 / 04</span></div>
+        <div class="gallery-carousel" id="galleryCarousel" role="region" aria-roledescription="carousel" aria-label="Looks in the selected style. Swipe left or right to browse." tabindex="0"></div>
+        <div class="looks-row"><div id="lookThumbs" class="look-thumbs style-thumbnails" aria-label="Choose a style"></div></div>
         <button class="primary-cta idea-one-cta open-upload" type="button"><svg class="cta-spark" viewBox="0 0 72 68" aria-hidden="true" focusable="false"><path d="M31 5c1.5 0 2.2 1.6 2.8 3.7l4.1 14.2c1 3.7 3.1 5.8 6.8 6.8l14.2 4.1c2.1.6 3.7 1.3 3.7 2.8s-1.6 2.2-3.7 2.8l-14.2 4.1c-3.7 1-5.8 3.1-6.8 6.8l-4.1 14.2c-.6 2.1-1.3 3.7-2.8 3.7s-2.2-1.6-2.8-3.7l-4.1-14.2c-1-3.7-3.1-5.8-6.8-6.8L3.1 39.4C1 38.8-.6 38.1-.6 36.6s1.6-2.2 3.7-2.8l14.2-4.1c3.7-1 5.8-3.1 6.8-6.8l4.1-14.2C28.8 6.6 29.5 5 31 5Z"/><path d="M60 2c.7 0 1.1.9 1.4 2l1.2 4c.4 1.4 1.3 2.3 2.7 2.7l4 1.2c1.1.3 2 .7 2 1.4s-.9 1.1-2 1.4l-4 1.2c-1.4.4-2.3 1.3-2.7 2.7l-1.2 4c-.3 1.1-.7 2-1.4 2s-1.1-.9-1.4-2l-1.2-4c-.4-1.4-1.3-2.3-2.7-2.7l-4-1.2c-1.1-.3-2-.7-2-1.4s.9-1.1 2-1.4l4-1.2c1.4-.4 2.3-1.3 2.7-2.7l1.2-4c.3-1.1.7-2 1.4-2Z"/></svg> Create My AI Look</button>
         <div class="home-indicator"></div>
       </section>
@@ -215,6 +206,7 @@
                 <div><img src="assets/upload-bad-blurry.webp" alt="Blurry face"><span>Blurry face</span></div>
               </div>
             </div>
+            <p class="photo-tips-legal">By continuing, I agree to the <span class="photo-tips-legal-link">Shopee AI Terms of Service</span> and <span class="photo-tips-legal-link">Privacy Policy</span>.</p>
             <button class="photo-tips-confirm" id="photoTipsConfirm" type="button">Got it, upload photo</button>
             <div class="library-home"></div>
           </div>
@@ -226,6 +218,6 @@
 
     <div class="side-note side-note-right" aria-hidden="true"><span>Tap <b>Create My AI Look</b> to inspect the upload guide.</span><span class="side-line"></span></div>
   </main>
-  <script src="app.js?v=20261215-featured-options"></script>
+  <script src="app.js?v=style-look-carousel"></script>
 </body>
 </html>
