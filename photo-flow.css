@@ -31,11 +31,11 @@
 
 .photo-tips-overlay{position:absolute;inset:0;z-index:5}
 .photo-tips-dim{position:absolute;inset:0;background:#211d2282;backdrop-filter:blur(2px)}
-.photo-tips-panel{position:absolute;bottom:0;left:0;right:0;height:calc(75% + 44px);min-height:614px;display:flex;flex-direction:column;overflow:hidden;border-radius:17px 17px 0 0;background:#fff;color:#28262a;box-shadow:0 -9px 30px #211b2638}
+.photo-tips-panel{position:absolute;bottom:0;left:0;right:0;height:calc(75% + 24px);min-height:594px;display:flex;flex-direction:column;overflow:hidden;border-radius:17px 17px 0 0;background:#fff;color:#28262a;box-shadow:0 -9px 30px #211b2638}
 .photo-tips-header{position:relative;flex:0 0 56px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #e9e7e8}
 .photo-tips-header h2{margin:0;font-size:18px;font-weight:650;letter-spacing:-.02em}
 .photo-tips-header button{position:absolute;right:12px;top:5px;width:46px;height:46px;border:0;background:transparent;color:#1b1b1d;font-size:31px;font-weight:300;line-height:1}
-.photo-tips-content{flex:1;min-height:0;overflow-y:auto;padding:13px 18px 3px}
+.photo-tips-content{flex:1;min-height:0;overflow-y:auto;padding:23px 18px 8px}
 .photo-tips-content h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:15px;font-weight:750}
 .tip-good-icon,.tip-bad-icon{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;color:#fff;font-size:18px;line-height:1}
 .tip-good-icon{background:#35c897}.tip-bad-icon{background:#f66d78}
@@ -63,4 +63,4 @@
 .camera-library-link{bottom:53px;right:18px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
 .camera-library-link img{width:41px;height:41px;border:2px solid #fff;border-radius:5px;object-fit:cover}
 .camera-home{background:#fff}
-@container(max-width:350px){.photo-tips-panel{min-height:574px}.tips-good img{flex-basis:95px;width:95px;height:95px}.tips-bad{gap:8px 15px}.tips-bad span{font-size:9px}}
+@container(max-width:350px){.photo-tips-panel{min-height:554px}.tips-good img{flex-basis:95px;width:95px;height:95px}.tips-bad{gap:8px 15px}.tips-bad span{font-size:9px}}
